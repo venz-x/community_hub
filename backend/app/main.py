@@ -8,11 +8,16 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.routes import (
+    admin_router,
     areas_router,
     auth_router,
     categories_router,
     hubs_router,
     jobs_router,
+    me_router,
+    replies_router,
+    reports_router,
+    share_router,
 )
 from app.core.config import settings
 from app.db.session import engine, get_db
@@ -45,6 +50,11 @@ app.include_router(categories_router)
 app.include_router(areas_router)
 app.include_router(hubs_router)
 app.include_router(jobs_router)
+app.include_router(replies_router)
+app.include_router(me_router)
+app.include_router(reports_router)
+app.include_router(admin_router)
+app.include_router(share_router)
 
 
 @app.get("/api/health")

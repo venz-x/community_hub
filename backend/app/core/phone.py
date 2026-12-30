@@ -1,8 +1,13 @@
+from __future__ import annotations
+
 import re
+from typing import TYPE_CHECKING
 from urllib.parse import quote
 
 from app.core.constants import DEFAULT_CURRENCY_SYMBOL, PayUnit
-from app.schemas.common import ContactLinks
+
+if TYPE_CHECKING:
+    from app.schemas.common import ContactLinks
 
 _STRIP_CHARS_RE = re.compile(r"[\s\-()]+")
 _BD_LOCAL_RE = re.compile(r"^01[3-9][0-9]{8}$", re.ASCII)
@@ -31,6 +36,8 @@ def build_contact_links(
     normalized_phone: str,
     message: str | None = None,
 ) -> ContactLinks:
+    from app.schemas.common import ContactLinks
+
     tel = f"tel:{normalized_phone}"
     wa_digits = normalized_phone.lstrip("+")
 

@@ -61,7 +61,23 @@ def can_view_job_contact(
     return bool(job.show_phone_publicly and eff_status == JobPostStatus.OPEN)
 
 
-def _reply_counts_subquery():
+def job_status_filter(
+    job_status: Literal["open", "filled", "expired", "removed"],
+    now: datetime,
+):
+    if job_status == "open":
+        return and_(JobPost.status == JobPostStatus.OPEN, JobPost.expires_at > now)
+    if job_status == "filled":
+        return JobPost.status == JobPostStatus.FILLED
+    if job_status == "expired":
+        return or_(
+            JobPost.status == JobPostStatus.EXPIRED,
+            and_(JobPost.status == JobPostStatus.OPEN, JobPost.expires_at <= now),
+        )
+    return JobPost.status == JobPostStatus.REMOVED
+
+
+def reply_counts_subquery():
     return (
         select(
             JobReply.job_post_id.label("job_post_id"),
@@ -72,7 +88,7 @@ def _reply_counts_subquery():
     )
 
 
-def _serialize_job(
+def serialize_job(
     job: JobPost,
     area: Area,
     author_name: str,
@@ -122,7 +138,7 @@ async def _get_active_area_or_400(db: AsyncSession, area_id: int) -> Area:
 
 
 async def _fetch_job_row(db: AsyncSession, job_id: UUID):
-    reply_counts = _reply_counts_subquery()
+    reply_counts = reply_counts_subquery()
     return (
         await db.execute(
             select(
@@ -163,22 +179,7 @@ async def list_jobs(
             detail="Moderator or admin access required to list removed job posts.",
         )
 
-    conditions = []
-    if job_status == "open":
-        conditions.append(
-            and_(JobPost.status == JobPostStatus.OPEN, JobPost.expires_at > now)
-        )
-    elif job_status == "filled":
-        conditions.append(JobPost.status == JobPostStatus.FILLED)
-    elif job_status == "expired":
-        conditions.append(
-            or_(
-                JobPost.status == JobPostStatus.EXPIRED,
-                and_(JobPost.status == JobPostStatus.OPEN, JobPost.expires_at <= now),
-            )
-        )
-    elif job_status == "removed":
-        conditions.append(JobPost.status == JobPostStatus.REMOVED)
+    conditions = [job_status_filter(job_status, now)]
 
     if area_id is not None:
         conditions.append(JobPost.area_id == area_id)
@@ -216,7 +217,7 @@ async def list_jobs(
         or 0
     )
 
-    reply_counts = _reply_counts_subquery()
+    reply_counts = reply_counts_subquery()
     offset = (page - 1) * page_size
     rows = (
         await db.execute(
@@ -238,7 +239,7 @@ async def list_jobs(
 
     return JobPostListResponse(
         items=[
-            _serialize_job(job, area, author_name, reply_count, viewer, now)
+            serialize_job(job, area, author_name, reply_count, viewer, now)
             for job, area, author_name, reply_count in rows
         ],
         total=total,
@@ -269,7 +270,7 @@ async def get_job(
             detail="Job post not found.",
         )
 
-    return _serialize_job(job, area, author_name, reply_count, viewer, now)
+    return serialize_job(job, area, author_name, reply_count, viewer, now)
 
 
 @router.post("", response_model=JobPostOut, status_code=status.HTTP_201_CREATED)
@@ -302,7 +303,7 @@ async def create_job(
     await db.commit()
     await db.refresh(job)
 
-    return _serialize_job(job, area, current_user.name, 0, current_user, now)
+    return serialize_job(job, area, current_user.name, 0, current_user, now)
 
 
 @router.patch("/{job_id}", response_model=JobPostOut)
@@ -343,7 +344,7 @@ async def update_job(
     job.updated_at = now
     await db.commit()
     await db.refresh(job)
-    return _serialize_job(job, area, author_name, reply_count, current_user, now)
+    return serialize_job(job, area, author_name, reply_count, current_user, now)
 
 
 @router.post("/{job_id}/fill", response_model=JobPostOut)
@@ -377,7 +378,7 @@ async def fill_job(
     job.updated_at = now
     await db.commit()
     await db.refresh(job)
-    return _serialize_job(job, area, author_name, reply_count, current_user, now)
+    return serialize_job(job, area, author_name, reply_count, current_user, now)
 
 
 @router.delete("/{job_id}", response_model=ActionStatusResponse)
