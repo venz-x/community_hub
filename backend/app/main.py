@@ -7,7 +7,13 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.routes import auth_router
+from app.api.routes import (
+    areas_router,
+    auth_router,
+    categories_router,
+    hubs_router,
+    jobs_router,
+)
 from app.core.config import settings
 from app.db.session import engine, get_db
 
@@ -35,6 +41,10 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(categories_router)
+app.include_router(areas_router)
+app.include_router(hubs_router)
+app.include_router(jobs_router)
 
 
 @app.get("/api/health")
