@@ -5,3 +5,8 @@ asyncpg
 alembic
 pydantic-settings>=2.0
 pydantic>=2.0
+google-auth[requests]
+pyjwt
+httpx
+pytest
+pytest-asyncio

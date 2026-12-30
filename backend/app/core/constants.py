@@ -4,6 +4,7 @@ DEFAULT_CITY = "Dhaka"
 DEFAULT_CURRENCY = "BDT"
 DEFAULT_CURRENCY_SYMBOL = "৳"
 DEFAULT_JOB_EXPIRY_DAYS = 7
+SESSION_COOKIE_NAME = "kajkhoj_session"
 
 WORK_CATEGORIES: list[str] = [
     "Construction",

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
+import AuthPanel from "./components/AuthPanel";
 import { getHealth, type HealthResponse } from "./lib/api";
+import { useAuthStore } from "./stores/authStore";
 import {
   useHealthCheckCount,
   useLastCheckedAt,
@@ -17,6 +19,7 @@ export default function App() {
   const checkCount = useHealthCheckCount();
   const lastCheckedAt = useLastCheckedAt();
   const recordHealthCheck = useRecordHealthCheck();
+  const fetchMe = useAuthStore((s) => s.fetchMe);
 
   const runHealthCheck = useCallback(
     async (signal?: AbortSignal) => {
@@ -44,6 +47,10 @@ export default function App() {
     void runHealthCheck(controller.signal);
     return () => controller.abort();
   }, [runHealthCheck]);
+
+  useEffect(() => {
+    void fetchMe();
+  }, [fetchMe]);
 
   const badgeClasses =
     health.status === "connected"
@@ -171,14 +178,16 @@ export default function App() {
             </div>
           </section>
 
+          <AuthPanel />
+
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
             <h2 className="text-sm font-semibold text-slate-900">
-              Patch 1 Foundation
+              Patch 2 Status
             </h2>
             <p className="mt-1.5 text-sm leading-6 text-slate-600">
-              This is the Patch 1 monorepo and database foundation (Dhaka areas,
-              sample Worker Hubs, sample Job Posts, and live health check),
-              ready for Google Auth in Patch 2.
+              Google OAuth authentication, HttpOnly JWT session cookies, and
+              PostgreSQL-backed RBAC are wired and ready for Patch 3 CRUD
+              routes.
             </p>
           </section>
         </main>

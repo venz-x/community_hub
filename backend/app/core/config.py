@@ -31,6 +31,18 @@ class Settings(BaseSettings):
     RESTRICT_TO_GMAIL_DOMAIN: bool = False
 
     @property
+    def admin_email_set(self) -> set[str]:
+        return {
+            email.strip().lower()
+            for email in self.ADMIN_EMAILS.split(",")
+            if email.strip()
+        }
+
+    @property
+    def cookie_secure(self) -> bool:
+        return self.ENV.strip().lower() == "production"
+
+    @property
     def database_url(self) -> URL:
         return URL.create(
             drivername="postgresql+asyncpg",
