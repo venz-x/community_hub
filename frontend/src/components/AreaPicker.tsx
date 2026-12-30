@@ -8,6 +8,11 @@ interface AreaPickerProps {
   onSelect: (areaId: number | null) => void;
   disabled?: boolean;
   id?: string;
+  allowClear?: boolean;
+  placeholder?: string;
+  invalid?: boolean;
+  ariaDescribedBy?: string;
+  ariaLabel?: string;
 }
 
 export default function AreaPicker({
@@ -16,6 +21,11 @@ export default function AreaPicker({
   onSelect,
   disabled = false,
   id,
+  allowClear = true,
+  placeholder,
+  invalid = false,
+  ariaDescribedBy,
+  ariaLabel = "Filter by Dhaka area",
 }: AreaPickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -44,8 +54,8 @@ export default function AreaPicker({
     );
   }, [areas, query]);
 
-  // Index 0 is "All Dhaka", followed by filtered areas
-  const optionCount = 1 + filteredAreas.length;
+  const offset = allowClear ? 1 : 0;
+  const optionCount = offset + filteredAreas.length;
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -86,6 +96,7 @@ export default function AreaPicker({
       triggerRef.current?.focus();
       return;
     }
+    if (optionCount === 0) return;
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setHighlightedIndex((prev) => (prev + 1) % optionCount);
@@ -98,10 +109,10 @@ export default function AreaPicker({
     }
     if (event.key === "Enter") {
       event.preventDefault();
-      if (highlightedIndex === 0) {
+      if (allowClear && highlightedIndex === 0) {
         handleChoose(null);
       } else {
-        const picked = filteredAreas[highlightedIndex - 1];
+        const picked = filteredAreas[highlightedIndex - offset];
         if (picked) {
           handleChoose(picked.id);
         }
@@ -109,10 +120,13 @@ export default function AreaPicker({
     }
   };
 
-  const placeholderLabel =
-    areas.length > 0
+  const defaultPlaceholder = allowClear
+    ? areas.length > 0
       ? `All Dhaka (${areas.length} areas)`
-      : "All Dhaka (44 areas)";
+      : "All Dhaka (44 areas)"
+    : "Select a Dhaka area";
+
+  const placeholderLabel = placeholder ?? defaultPlaceholder;
 
   return (
     <div ref={containerRef} className="relative w-full">
@@ -124,10 +138,14 @@ export default function AreaPicker({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-controls={listboxId}
-        aria-label="Filter by Dhaka area"
+        aria-label={ariaLabel}
+        aria-invalid={invalid || undefined}
+        aria-describedby={ariaDescribedBy}
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-left text-sm text-ink transition hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border bg-surface-elevated px-3.5 py-2 text-left text-sm transition hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 ${
+          invalid ? "border-rose" : "border-border"
+        } ${selectedArea ? "text-ink" : "text-ink-secondary"}`}
       >
         <span className="truncate font-medium">
           {selectedArea ? selectedArea.name : placeholderLabel}
@@ -160,27 +178,29 @@ export default function AreaPicker({
             aria-label="Dhaka areas"
             className="max-h-64 overflow-y-auto p-1.5"
           >
-            <li
-              role="option"
-              aria-selected={selectedAreaId === null}
-              onClick={() => handleChoose(null)}
-              onMouseEnter={() => setHighlightedIndex(0)}
-              className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
-                highlightedIndex === 0
-                  ? "bg-surface-hover text-ink"
-                  : "text-ink-secondary hover:bg-surface-elevated hover:text-ink"
-              }`}
-            >
-              <span className="font-medium">All Dhaka</span>
-              {selectedAreaId === null && (
-                <span className="text-xs font-semibold text-accent">
-                  Selected
-                </span>
-              )}
-            </li>
+            {allowClear && (
+              <li
+                role="option"
+                aria-selected={selectedAreaId === null}
+                onClick={() => handleChoose(null)}
+                onMouseEnter={() => setHighlightedIndex(0)}
+                className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
+                  highlightedIndex === 0
+                    ? "bg-surface-hover text-ink"
+                    : "text-ink-secondary hover:bg-surface-elevated hover:text-ink"
+                }`}
+              >
+                <span className="font-medium">All Dhaka</span>
+                {selectedAreaId === null && (
+                  <span className="text-xs font-semibold text-accent">
+                    Selected
+                  </span>
+                )}
+              </li>
+            )}
 
             {filteredAreas.map((area, idx) => {
-              const optionIndex = idx + 1;
+              const optionIndex = idx + offset;
               const isSelected = area.id === selectedAreaId;
               const isHighlighted = highlightedIndex === optionIndex;
               return (

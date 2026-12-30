@@ -1,8 +1,16 @@
 import type {
+  ActionStatusResponse,
   AreaOut,
   CategoriesOut,
+  JobPostCreate,
   JobPostListResponse,
+  JobPostOut,
   JobPostStatus,
+  JobPostUpdate,
+  JobReplyCreate,
+  JobReplyListResponse,
+  JobReplyOut,
+  JobReplyUpdate,
   PayUnit,
   ReportCreate,
   ReportOut,
@@ -232,4 +240,93 @@ export function createReport(payload: ReportCreate): Promise<ReportOut> {
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+export function getJobById(
+  jobId: string,
+  signal?: AbortSignal
+): Promise<JobPostOut> {
+  return apiFetch<JobPostOut>(`/jobs/${encodeURIComponent(jobId)}`, {
+    method: "GET",
+    signal,
+  });
+}
+
+export function createJob(payload: JobPostCreate): Promise<JobPostOut> {
+  return apiFetch<JobPostOut>("/jobs", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateJob(
+  jobId: string,
+  payload: JobPostUpdate
+): Promise<JobPostOut> {
+  return apiFetch<JobPostOut>(`/jobs/${encodeURIComponent(jobId)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fillJob(jobId: string): Promise<JobPostOut> {
+  return apiFetch<JobPostOut>(`/jobs/${encodeURIComponent(jobId)}/fill`, {
+    method: "POST",
+  });
+}
+
+export function deleteJob(jobId: string): Promise<ActionStatusResponse> {
+  return apiFetch<ActionStatusResponse>(`/jobs/${encodeURIComponent(jobId)}`, {
+    method: "DELETE",
+  });
+}
+
+export function getJobReplies(
+  jobId: string,
+  params?: {
+    page?: number;
+    page_size?: number;
+    signal?: AbortSignal;
+  }
+): Promise<JobReplyListResponse> {
+  const qs = buildQueryString({
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<JobReplyListResponse>(
+    `/jobs/${encodeURIComponent(jobId)}/replies${qs}`,
+    {
+      method: "GET",
+      signal: params?.signal,
+    }
+  );
+}
+
+export function createJobReply(
+  jobId: string,
+  payload: JobReplyCreate
+): Promise<JobReplyOut> {
+  return apiFetch<JobReplyOut>(`/jobs/${encodeURIComponent(jobId)}/replies`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateReply(
+  replyId: string,
+  payload: JobReplyUpdate
+): Promise<JobReplyOut> {
+  return apiFetch<JobReplyOut>(`/replies/${encodeURIComponent(replyId)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteReply(replyId: string): Promise<ActionStatusResponse> {
+  return apiFetch<ActionStatusResponse>(
+    `/replies/${encodeURIComponent(replyId)}`,
+    {
+      method: "DELETE",
+    }
+  );
 }

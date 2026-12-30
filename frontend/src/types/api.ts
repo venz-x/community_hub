@@ -103,3 +103,80 @@ export interface ReportOut {
   status: "open" | "resolved" | "dismissed";
   created_at: string;
 }
+
+export interface ActionStatusResponse {
+  ok: boolean;
+  id: string;
+  status: string;
+}
+
+export interface JobPostCreate {
+  title: string;
+  description: string;
+  category: string;
+  area_id: number;
+  landmark?: string | null;
+  pay_amount: number;
+  pay_unit: PayUnit;
+  is_negotiable: boolean;
+  workers_needed: number;
+  work_date?: string | null;
+  contact_phone: string;
+  show_phone_publicly: boolean;
+}
+
+export interface JobPostUpdate {
+  title?: string;
+  description?: string;
+  category?: string;
+  area_id?: number;
+  landmark?: string | null;
+  pay_amount?: number;
+  pay_unit?: PayUnit;
+  is_negotiable?: boolean;
+  workers_needed?: number;
+  work_date?: string | null;
+  contact_phone?: string;
+  show_phone_publicly?: boolean;
+}
+
+export interface JobReplyOut {
+  id: string;
+  job_post_id: string;
+  worker_id: string;
+  worker_name: string;
+  display_name: string;
+  phone: string | null;
+  contact_links: ContactLinks | null;
+  note: string | null;
+  agrees_to_pay: boolean;
+  counter_amount: number | null;
+  is_mine: boolean;
+  can_manage: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface JobReplyListResponse {
+  items: JobReplyOut[];
+  total: number;
+  page: number;
+  page_size: number;
+  pages: number;
+}
+
+export interface JobReplyCreate {
+  display_name: string;
+  phone: string;
+  note?: string | null;
+  agrees_to_pay: boolean;
+  counter_amount?: number | null;
+}
+
+export interface JobReplyUpdate {
+  display_name?: string;
+  phone?: string;
+  note?: string | null;
+  agrees_to_pay?: boolean;
+  counter_amount?: number | null;
+}
