@@ -1,201 +1,123 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
+import { BrowserRouter, Link, Route, Routes, useParams } from "react-router-dom";
 
-import AuthPanel from "./components/AuthPanel";
-import { getHealth, type HealthResponse } from "./lib/api";
+import Layout from "./components/Layout";
+import HomePage from "./pages/HomePage";
+import HubDetailPage from "./pages/HubDetailPage";
 import { useAuthStore } from "./stores/authStore";
-import {
-  useHealthCheckCount,
-  useLastCheckedAt,
-  useRecordHealthCheck,
-} from "./stores/uiStore";
 
-type HealthState =
-  | { status: "loading" }
-  | { status: "connected"; data: HealthResponse }
-  | { status: "error"; message: string };
+function ComingSoonPage({
+  title,
+  description,
+  showJobId = false,
+}: {
+  title: string;
+  description: string;
+  showJobId?: boolean;
+}) {
+  const { jobId } = useParams<{ jobId?: string }>();
 
-export default function App() {
-  const [health, setHealth] = useState<HealthState>({ status: "loading" });
-  const checkCount = useHealthCheckCount();
-  const lastCheckedAt = useLastCheckedAt();
-  const recordHealthCheck = useRecordHealthCheck();
-  const fetchMe = useAuthStore((s) => s.fetchMe);
-
-  const runHealthCheck = useCallback(
-    async (signal?: AbortSignal) => {
-      setHealth({ status: "loading" });
-      try {
-        const data = await getHealth(signal);
-        if (signal?.aborted) return;
-        setHealth({ status: "connected", data });
-        recordHealthCheck();
-      } catch (error) {
-        if (signal?.aborted) return;
-        const message =
-          error instanceof Error
-            ? error.message
-            : "Unable to reach the backend health endpoint.";
-        setHealth({ status: "error", message });
-        recordHealthCheck();
-      }
-    },
-    [recordHealthCheck]
+  return (
+    <section className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <p className="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+        Upcoming Patch
+      </p>
+      <h1 className="mt-3 text-2xl font-bold text-ink">{title}</h1>
+      <p className="mt-2 text-sm leading-6 text-ink-secondary">{description}</p>
+      {showJobId && jobId && (
+        <p className="mt-3 text-xs text-ink-muted">
+          Job ID:{" "}
+          <code className="rounded bg-surface-elevated px-2 py-0.5 font-mono text-ink">
+            {jobId}
+          </code>
+        </p>
+      )}
+      <Link
+        to="/"
+        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        ← Back to Explore
+      </Link>
+    </section>
   );
+}
 
-  useEffect(() => {
-    const controller = new AbortController();
-    void runHealthCheck(controller.signal);
-    return () => controller.abort();
-  }, [runHealthCheck]);
+function NotFoundPage() {
+  return (
+    <section className="rounded-2xl border border-border bg-surface p-8 text-center">
+      <h1 className="text-2xl font-bold text-ink">Page not found</h1>
+      <p className="mt-2 text-sm text-ink-secondary">
+        The page you requested does not exist on KajKhoj Dhaka.
+      </p>
+      <Link
+        to="/"
+        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Go to Explore
+      </Link>
+    </section>
+  );
+}
+
+export function AppRoutes() {
+  const fetchMe = useAuthStore((s) => s.fetchMe);
 
   useEffect(() => {
     void fetchMe();
   }, [fetchMe]);
 
-  const badgeClasses =
-    health.status === "connected"
-      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-      : health.status === "error"
-        ? "border-rose-200 bg-rose-50 text-rose-900"
-        : "border-amber-200 bg-amber-50 text-amber-900";
-
-  const dotClasses =
-    health.status === "connected"
-      ? "bg-emerald-600"
-      : health.status === "error"
-        ? "bg-rose-600"
-        : "bg-amber-500 animate-pulse";
-
-  const statusLabel =
-    health.status === "connected"
-      ? "Connected"
-      : health.status === "error"
-        ? "Error"
-        : "Loading";
-
   return (
-    <div className="min-h-screen flex flex-col justify-between px-4 py-8 sm:px-6">
-      <div className="mx-auto w-full max-w-xl">
-        <header className="mb-6">
-          <p className="inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold tracking-wide text-teal-800 ring-1 ring-inset ring-teal-200">
-            SDG 8 · Decent Work &amp; Economic Growth
-          </p>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-            KajKhoj Dhaka (Local Work Discovery)
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
-            Connecting Dhaka residents with local Worker Hubs and everyday jobs
-            in BDT (৳).
-          </p>
-        </header>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/hubs/:hubId" element={<HubDetailPage />} />
+        <Route
+          path="/jobs/new"
+          element={
+            <ComingSoonPage
+              title="Post a Job — coming in Patch 6"
+              description="The mobile-first Dhaka job posting form will be wired here in Patch 6."
+            />
+          }
+        />
+        <Route
+          path="/jobs/:jobId"
+          element={
+            <ComingSoonPage
+              title="Job Detail & Replies — coming in Patch 6"
+              description="Full job details, privacy-enforced replies, counter-offers, and share links will be wired here in Patch 6."
+              showJobId
+            />
+          }
+        />
+        <Route
+          path="/my-activity"
+          element={
+            <ComingSoonPage
+              title="My Activity — coming in Patch 7"
+              description="Manage your posted jobs and track your replies here in Patch 7."
+            />
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ComingSoonPage
+              title="Admin & Mod Panel — coming in Patch 7"
+              description="Worker Hub management, reports moderation queue, areas, and user roles will live here in Patch 7."
+            />
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Layout>
+  );
+}
 
-        <main className="space-y-4">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">
-                  API &amp; Database Health
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Live check via{" "}
-                  <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-700">
-                    GET /api/health
-                  </code>
-                </p>
-              </div>
-
-              <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${badgeClasses}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`h-2 w-2 rounded-full ${dotClasses}`}
-                />
-                {statusLabel}
-              </span>
-            </div>
-
-            <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm">
-              {health.status === "loading" && (
-                <p className="text-slate-600">
-                  Checking FastAPI and local PostgreSQL connection…
-                </p>
-              )}
-
-              {health.status === "connected" && (
-                <dl
-                  role="status"
-                  aria-live="polite"
-                  className="grid grid-cols-1 gap-2 sm:grid-cols-3"
-                >
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500">API</dt>
-                    <dd className="mt-0.5 font-semibold text-emerald-800">
-                      {health.data.status}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500">
-                      Database
-                    </dt>
-                    <dd className="mt-0.5 font-semibold text-emerald-800">
-                      {health.data.database}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500">
-                      Environment
-                    </dt>
-                    <dd className="mt-0.5 font-semibold text-slate-800">
-                      {health.data.env}
-                    </dd>
-                  </div>
-                </dl>
-              )}
-
-              {health.status === "error" && (
-                <p role="alert" className="font-medium text-rose-800">
-                  {health.message}
-                </p>
-              )}
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-slate-500">
-                {lastCheckedAt
-                  ? `Last checked at ${lastCheckedAt} (checks: ${checkCount})`
-                  : "Waiting for initial response…"}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => void runHealthCheck()}
-                disabled={health.status === "loading"}
-                className="inline-flex min-h-10 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {health.status === "loading" ? "Checking…" : "Retry"}
-              </button>
-            </div>
-          </section>
-
-          <AuthPanel />
-
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-            <h2 className="text-sm font-semibold text-slate-900">
-              Patch 2 Status
-            </h2>
-            <p className="mt-1.5 text-sm leading-6 text-slate-600">
-              Google OAuth authentication, HttpOnly JWT session cookies, and
-              PostgreSQL-backed RBAC are wired and ready for Patch 3 CRUD
-              routes.
-            </p>
-          </section>
-        </main>
-      </div>
-
-      <footer className="mx-auto mt-8 w-full max-w-xl border-t border-slate-200 pt-4 text-xs text-slate-500">
-        KajKhoj Dhaka · Launch City: Dhaka, Bangladesh (BDT ৳)
-      </footer>
-    </div>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }

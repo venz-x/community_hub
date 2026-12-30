@@ -1,3 +1,14 @@
+import type {
+  AreaOut,
+  CategoriesOut,
+  JobPostListResponse,
+  JobPostStatus,
+  PayUnit,
+  ReportCreate,
+  ReportOut,
+  WorkerHubListResponse,
+  WorkerHubOut,
+} from "../types/api";
 import type { AuthUser } from "../types/auth";
 
 export interface HealthResponse {
@@ -46,6 +57,24 @@ function extractErrorMessage(payload: unknown, fallback: string): string {
     }
   }
   return fallback;
+}
+
+export function buildQueryString(
+  params: Record<string, string | number | boolean | null | undefined>
+): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value === null || value === undefined) continue;
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      if (!trimmed) continue;
+      search.set(key, trimmed);
+      continue;
+    }
+    search.set(key, String(value));
+  }
+  const qs = search.toString();
+  return qs ? `?${qs}` : "";
 }
 
 export async function apiFetch<T>(
@@ -123,4 +152,84 @@ export function loginWithGoogle(credential: string): Promise<AuthUser> {
 
 export function logout(): Promise<LogoutResponse> {
   return apiFetch<LogoutResponse>("/auth/logout", { method: "POST" });
+}
+
+export function getCategories(signal?: AbortSignal): Promise<CategoriesOut> {
+  return apiFetch<CategoriesOut>("/categories", { method: "GET", signal });
+}
+
+export function getAreas(params?: {
+  q?: string;
+  signal?: AbortSignal;
+}): Promise<AreaOut[]> {
+  const qs = buildQueryString({ q: params?.q });
+  return apiFetch<AreaOut[]>(`/areas${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function getHubs(params?: {
+  area_id?: number;
+  skill?: string;
+  q?: string;
+  status?: "active" | "inactive" | "all";
+  page?: number;
+  page_size?: number;
+  signal?: AbortSignal;
+}): Promise<WorkerHubListResponse> {
+  const qs = buildQueryString({
+    area_id: params?.area_id,
+    skill: params?.skill,
+    q: params?.q,
+    status: params?.status,
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<WorkerHubListResponse>(`/hubs${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function getHubById(
+  hubId: string,
+  signal?: AbortSignal
+): Promise<WorkerHubOut> {
+  return apiFetch<WorkerHubOut>(`/hubs/${encodeURIComponent(hubId)}`, {
+    method: "GET",
+    signal,
+  });
+}
+
+export function getJobs(params?: {
+  area_id?: number;
+  category?: string;
+  pay_unit?: PayUnit;
+  q?: string;
+  status?: JobPostStatus;
+  page?: number;
+  page_size?: number;
+  signal?: AbortSignal;
+}): Promise<JobPostListResponse> {
+  const qs = buildQueryString({
+    area_id: params?.area_id,
+    category: params?.category,
+    pay_unit: params?.pay_unit,
+    q: params?.q,
+    status: params?.status,
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<JobPostListResponse>(`/jobs${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function createReport(payload: ReportCreate): Promise<ReportOut> {
+  return apiFetch<ReportOut>("/reports", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }

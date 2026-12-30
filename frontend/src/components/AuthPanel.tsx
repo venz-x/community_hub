@@ -5,9 +5,9 @@ import { useAuthStore } from "../stores/authStore";
 import type { UserRole } from "../types/auth";
 
 const ROLE_BADGE_STYLES: Record<UserRole, string> = {
-  user: "border-slate-200 bg-slate-100 text-slate-800",
-  mod: "border-sky-200 bg-sky-50 text-sky-900",
-  admin: "border-teal-200 bg-teal-50 text-teal-900",
+  user: "border-border-strong bg-surface-elevated text-ink-secondary",
+  mod: "border-accent/40 bg-accent/15 text-accent",
+  admin: "border-emerald/40 bg-emerald/15 text-emerald",
 };
 
 function getInitial(name: string, email: string): string {
@@ -15,7 +15,11 @@ function getInitial(name: string, email: string): string {
   return source ? source[0].toUpperCase() : "?";
 }
 
-export default function AuthPanel() {
+export interface AuthPanelProps {
+  compact?: boolean;
+}
+
+export default function AuthPanel({ compact = false }: AuthPanelProps) {
   const user = useAuthStore((s) => s.user);
   const status = useAuthStore((s) => s.status);
   const error = useAuthStore((s) => s.error);
@@ -30,13 +34,19 @@ export default function AuthPanel() {
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() ?? "";
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+    <section
+      className={
+        compact
+          ? "rounded-xl"
+          : "rounded-2xl border border-border bg-surface p-5 sm:p-6"
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-ink">
             Account &amp; Session
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-ink-muted">
             Google Sign-In with HttpOnly session cookie
           </p>
         </div>
@@ -53,13 +63,13 @@ export default function AuthPanel() {
       {error && (
         <div
           role="alert"
-          className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+          className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-ink"
         >
-          <p className="font-medium">{error}</p>
+          <p className="font-medium text-rose">{error}</p>
           <button
             type="button"
             onClick={clearError}
-            className="shrink-0 rounded px-2 py-0.5 text-xs font-semibold text-rose-800 hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700"
+            className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Dismiss
           </button>
@@ -68,36 +78,38 @@ export default function AuthPanel() {
 
       <div className="mt-4">
         {status === "loading" && (
-          <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+          <p className="rounded-xl bg-surface-elevated p-4 text-sm text-ink-secondary">
             Checking your sign-in session…
           </p>
         )}
 
         {status === "authenticated" && user && (
-          <div className="flex flex-col gap-4 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="flex flex-col gap-4 rounded-xl bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
               {user.avatar_url && !avatarFailed ? (
                 <img
                   src={user.avatar_url}
                   alt={user.name}
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarFailed(true)}
-                  className="h-11 w-11 shrink-0 rounded-full border border-slate-200 object-cover"
+                  className="h-11 w-11 shrink-0 rounded-full border border-border-strong object-cover"
                 />
               ) : (
                 <span
                   aria-hidden="true"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-700 text-sm font-semibold text-white"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-pill-ink"
                 >
                   {getInitial(user.name, user.email)}
                 </span>
               )}
 
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900">
+                <p className="truncate text-sm font-semibold text-ink">
                   {user.name}
                 </p>
-                <p className="truncate text-xs text-slate-600">{user.email}</p>
+                <p className="truncate text-xs text-ink-secondary">
+                  {user.email}
+                </p>
               </div>
             </div>
 
@@ -105,7 +117,7 @@ export default function AuthPanel() {
               type="button"
               onClick={() => void logout()}
               disabled={isSubmitting}
-              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-5 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Signing out…" : "Sign out"}
             </button>
@@ -113,15 +125,15 @@ export default function AuthPanel() {
         )}
 
         {(status === "unauthenticated" || status === "idle") && (
-          <div className="rounded-xl bg-slate-50 p-4">
+          <div className="rounded-xl bg-surface-elevated p-4">
             {googleClientId ? (
               <div className="flex flex-col items-start gap-3">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-secondary">
                   Sign in with your Google account to post jobs, reply to local
                   work, or manage Worker Hubs.
                 </p>
                 {isSubmitting ? (
-                  <p className="text-sm font-medium text-slate-700">
+                  <p className="text-sm font-medium text-ink">
                     Signing you in…
                   </p>
                 ) : (
@@ -144,21 +156,21 @@ export default function AuthPanel() {
                 )}
               </div>
             ) : (
-              <div className="text-sm text-slate-700">
-                <p className="font-medium text-slate-900">
+              <div className="text-sm text-ink-secondary">
+                <p className="font-medium text-ink">
                   Google Sign-In is not configured yet.
                 </p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">
+                <p className="mt-1 text-xs leading-5 text-ink-secondary">
                   Add{" "}
-                  <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-slate-800">
+                  <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-ink">
                     VITE_GOOGLE_CLIENT_ID
                   </code>{" "}
                   (and server{" "}
-                  <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-slate-800">
+                  <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-ink">
                     GOOGLE_CLIENT_ID
                   </code>
                   ) to the root{" "}
-                  <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-slate-800">
+                  <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-ink">
                     .env
                   </code>{" "}
                   file to enable Google Sign-In.
