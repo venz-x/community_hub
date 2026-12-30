@@ -16,7 +16,7 @@ export default function JobCard({ job }: JobCardProps) {
         : `${job.reply_count} replies`;
 
   return (
-    <article className="rounded-2xl border border-border bg-surface p-5 transition hover:border-border-strong">
+    <article className="rounded-xl border border-border bg-surface p-5 transition hover:border-border-strong">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold leading-snug text-ink">
@@ -35,11 +35,11 @@ export default function JobCard({ job }: JobCardProps) {
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full border border-emerald/30 bg-emerald/15 px-3 py-1 text-sm font-bold text-emerald">
+          <span className="inline-flex items-center rounded-md border border-emerald/35 bg-emerald/15 px-2.5 py-1 text-sm font-bold text-emerald">
             {job.pay_display}
           </span>
           {job.is_negotiable && (
-            <span className="inline-flex items-center rounded-full border border-amber/30 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
+            <span className="inline-flex items-center rounded-md border border-amber/35 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
               Negotiable
             </span>
           )}
@@ -47,11 +47,11 @@ export default function JobCard({ job }: JobCardProps) {
       </div>
 
       <div className="mt-3.5 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center rounded-full bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-secondary">
+        <span className="inline-flex items-center rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary">
           {job.category}
         </span>
         {job.workers_needed > 1 && (
-          <span className="inline-flex items-center rounded-full bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-secondary">
+          <span className="inline-flex items-center rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary">
             {job.workers_needed} workers needed
           </span>
         )}

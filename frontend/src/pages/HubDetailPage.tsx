@@ -71,10 +71,10 @@ export default function HubDetailPage() {
         >
           ← Back to Worker Hubs
         </Link>
-        <div className="animate-pulse space-y-4 rounded-2xl border border-border bg-surface p-6">
+        <div className="animate-pulse space-y-4 rounded-xl border border-border bg-surface p-6">
           <div className="h-7 w-2/3 rounded-lg bg-surface-elevated" />
           <div className="h-4 w-1/2 rounded-lg bg-surface-elevated" />
-          <div className="h-24 w-full rounded-xl bg-surface-elevated" />
+          <div className="h-24 w-full rounded-lg bg-surface-elevated" />
         </div>
       </div>
     );
@@ -93,19 +93,19 @@ export default function HubDetailPage() {
         {error ? (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-6"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-6"
           >
             <p className="text-sm font-medium text-rose">{error}</p>
             <button
               type="button"
               onClick={() => setRetryNonce((n) => n + 1)}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Retry
             </button>
           </div>
         ) : (
-          <section className="rounded-2xl border border-border bg-surface p-8 text-center">
+          <section className="rounded-xl border border-border bg-surface p-8 text-center">
             <h1 className="text-xl font-bold text-ink">
               Worker Hub unavailable
             </h1>
@@ -115,7 +115,7 @@ export default function HubDetailPage() {
             </p>
             <Link
               to="/?tab=hubs"
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Browse active Worker Hubs
             </Link>
@@ -142,21 +142,21 @@ export default function HubDetailPage() {
         {isStaff && (
           <Link
             to="/admin?tab=hubs"
-            className="inline-flex min-h-10 items-center rounded-full border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-10 items-center rounded-lg border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Edit in Admin Panel
           </Link>
         )}
       </div>
 
-      <article className="space-y-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <article className="space-y-6 rounded-xl border border-border bg-surface p-5 sm:p-6">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-bold tracking-tight text-ink">
               {hub.name}
             </h1>
             {hub.status === "inactive" && (
-              <span className="inline-flex items-center rounded-full border border-amber/30 bg-amber/15 px-3 py-0.5 text-xs font-semibold text-amber">
+              <span className="inline-flex items-center rounded-md border border-amber/35 bg-amber/15 px-2.5 py-0.5 text-xs font-semibold text-amber">
                 Inactive
               </span>
             )}
@@ -173,7 +173,7 @@ export default function HubDetailPage() {
           </p>
         </div>
 
-        <dl className="grid grid-cols-1 gap-3 rounded-xl bg-surface-elevated p-4 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-surface-elevated p-4 sm:grid-cols-3">
           <div>
             <dt className="text-xs font-medium text-ink-muted">
               Approx. group size
@@ -211,7 +211,7 @@ export default function HubDetailPage() {
                 <Link
                   key={skill}
                   to={`/?tab=hubs&cat=${encodeURIComponent(skill)}`}
-                  className="inline-flex min-h-10 items-center rounded-full bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-10 items-center rounded-lg border border-border bg-surface-elevated px-3 py-1.5 text-xs font-semibold text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {skill}
                 </Link>
@@ -233,7 +233,7 @@ export default function HubDetailPage() {
 
         <section
           aria-label="Coordinator contact"
-          className="space-y-4 rounded-2xl border border-border-strong bg-canvas/60 p-4 sm:p-5"
+          className="space-y-4 rounded-xl border border-border bg-surface-elevated p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -253,7 +253,7 @@ export default function HubDetailPage() {
             {telHref && (
               <a
                 href={telHref}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-4 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Call
               </a>
@@ -261,7 +261,7 @@ export default function HubDetailPage() {
             {smsHref && (
               <a
                 href={smsHref}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 SMS
               </a>
@@ -271,7 +271,7 @@ export default function HubDetailPage() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald/40 bg-emerald/15 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/40 bg-emerald/15 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 WhatsApp
               </a>
@@ -288,7 +288,7 @@ export default function HubDetailPage() {
           <button
             type="button"
             onClick={() => setReportOpen(true)}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-rose/35 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Report issue
           </button>

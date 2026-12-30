@@ -111,7 +111,7 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -122,7 +122,7 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full max-w-lg rounded-2xl border border-border-strong bg-surface p-5 shadow-2xl sm:p-6"
+        className="w-full max-w-lg rounded-xl border border-border-strong bg-surface p-5 shadow-2xl sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -139,7 +139,7 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-ink-secondary transition hover:bg-surface-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             ✕
           </button>
@@ -161,12 +161,12 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
                 readOnly
                 value={shareUrl}
                 onFocus={(e) => e.currentTarget.select()}
-                className="min-h-11 flex-1 rounded-xl border border-border bg-surface-elevated px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="min-h-11 flex-1 rounded-lg border border-border bg-surface-elevated px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
               <button
                 type="button"
                 onClick={() => void copyValue(shareUrl, "link")}
-                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-pill-bg px-4 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {copiedTarget === "link" ? "Copied!" : "Copy link"}
               </button>
@@ -177,14 +177,14 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
               Message preview
             </p>
-            <pre className="mt-1.5 whitespace-pre-wrap break-words rounded-xl border border-border bg-canvas/70 p-3 font-sans text-xs leading-5 text-ink-secondary">
+            <pre className="mt-1.5 whitespace-pre-wrap break-words rounded-lg border border-border bg-surface-elevated p-3 font-mono text-xs leading-5 text-ink-secondary">
               {shareText}
             </pre>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => void copyValue(shareText, "message")}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {copiedTarget === "message" ? "Copied!" : "Copy message"}
               </button>
@@ -193,7 +193,7 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald/40 bg-emerald/15 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/40 bg-emerald/15 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Share on WhatsApp
               </a>
@@ -202,7 +202,7 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
                 <button
                   type="button"
                   onClick={() => void handleNativeShare()}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   More share options
                 </button>
@@ -213,7 +213,7 @@ export default function ShareModal({ job, isOpen, onClose }: ShareModalProps) {
           {feedbackError && (
             <p
               role="alert"
-              className="rounded-xl border border-rose/40 bg-rose/15 px-3.5 py-2.5 text-xs font-medium text-rose"
+              className="rounded-lg border border-rose/40 bg-rose/15 px-3.5 py-2.5 text-xs font-medium text-rose"
             >
               {feedbackError}
             </p>

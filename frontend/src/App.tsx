@@ -12,14 +12,14 @@ import { useAuthStore } from "./stores/authStore";
 
 function NotFoundPage() {
   return (
-    <section className="rounded-2xl border border-border bg-surface p-8 text-center">
+    <section className="rounded-xl border border-border bg-surface p-8 text-center">
       <h1 className="text-2xl font-bold text-ink">Page not found</h1>
       <p className="mt-2 text-sm text-ink-secondary">
         The page you requested does not exist on KajKhoj Dhaka.
       </p>
       <Link
         to="/"
-        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Go to Explore
       </Link>

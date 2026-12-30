@@ -245,12 +245,12 @@ export default function JobForm({
     <form
       noValidate
       onSubmit={(event) => void handleSubmit(event)}
-      className="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+      className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6"
     >
       {serverError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm font-medium text-rose"
+          className="rounded-lg border border-rose/40 bg-rose/15 px-4 py-3 text-sm font-medium text-rose"
         >
           {serverError}
         </div>
@@ -281,7 +281,7 @@ export default function JobForm({
           placeholder="e.g., Need 2 helpers for apartment shifting in Dhanmondi"
           aria-invalid={Boolean(errors.title) || undefined}
           aria-describedby={errors.title ? errorId("title") : undefined}
-          className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
             errors.title ? "border-rose" : "border-border"
           }`}
         />
@@ -310,7 +310,7 @@ export default function JobForm({
             }}
             aria-invalid={Boolean(errors.category) || undefined}
             aria-describedby={errors.category ? errorId("category") : undefined}
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.category ? "border-rose" : "border-border"
             }`}
           >
@@ -387,7 +387,7 @@ export default function JobForm({
           placeholder="e.g., Near Mirpur 10 roundabout"
           aria-invalid={Boolean(errors.landmark) || undefined}
           aria-describedby={errors.landmark ? errorId("landmark") : undefined}
-          className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
             errors.landmark ? "border-rose" : "border-border"
           }`}
         />
@@ -403,7 +403,7 @@ export default function JobForm({
       </div>
 
       {/* 5. Pay Amount, Unit & Negotiable */}
-      <div className="space-y-3 rounded-xl border border-border bg-canvas/50 p-4">
+      <div className="space-y-3 rounded-lg border border-border bg-canvas/55 p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label
@@ -429,7 +429,7 @@ export default function JobForm({
               aria-describedby={
                 errors.pay_amount ? errorId("pay_amount") : undefined
               }
-              className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 errors.pay_amount ? "border-rose" : "border-border"
               }`}
             />
@@ -455,7 +455,7 @@ export default function JobForm({
               id={fieldId("pay_unit")}
               value={payUnit}
               onChange={(e) => setPayUnit(e.target.value as PayUnit)}
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {PAY_UNITS.map((unit) => (
                 <option key={unit} value={unit}>
@@ -507,7 +507,7 @@ export default function JobForm({
             aria-describedby={
               errors.workers_needed ? errorId("workers_needed") : undefined
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.workers_needed ? "border-rose" : "border-border"
             }`}
           />
@@ -537,7 +537,7 @@ export default function JobForm({
                   setWorkDate(today);
                   clearFieldError("work_date");
                 }}
-                className="inline-flex min-h-8 items-center rounded-full bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-8 items-center rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Today
               </button>
@@ -547,7 +547,7 @@ export default function JobForm({
                   setWorkDate(tomorrow);
                   clearFieldError("work_date");
                 }}
-                className="inline-flex min-h-8 items-center rounded-full bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-8 items-center rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Tomorrow
               </button>
@@ -558,7 +558,7 @@ export default function JobForm({
                     setWorkDate("");
                     clearFieldError("work_date");
                   }}
-                  className="inline-flex min-h-8 items-center rounded-full px-2 py-1 text-xs font-medium text-accent hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-8 items-center rounded-md px-2 py-1 text-xs font-medium text-accent hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Clear
                 </button>
@@ -577,7 +577,7 @@ export default function JobForm({
             aria-describedby={
               errors.work_date ? errorId("work_date") : undefined
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.work_date ? "border-rose" : "border-border"
             }`}
           />
@@ -594,7 +594,7 @@ export default function JobForm({
       </div>
 
       {/* 8. Contact Phone & 9. Privacy toggle */}
-      <div className="space-y-3 rounded-xl border border-border bg-canvas/50 p-4">
+      <div className="space-y-3 rounded-lg border border-border bg-canvas/55 p-4">
         <div>
           <label
             htmlFor={fieldId("contact_phone")}
@@ -618,7 +618,7 @@ export default function JobForm({
                 ? errorId("contact_phone")
                 : `${fieldId("contact_phone")}-hint`
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.contact_phone ? "border-rose" : "border-border"
             }`}
           />
@@ -685,7 +685,7 @@ export default function JobForm({
           aria-describedby={
             errors.description ? errorId("description") : undefined
           }
-          className={`mt-1.5 w-full rounded-xl border bg-surface-elevated p-3.5 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          className={`mt-1.5 w-full rounded-lg border bg-surface-elevated p-3.5 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
             errors.description ? "border-rose" : "border-border"
           }`}
         />
@@ -710,7 +710,7 @@ export default function JobForm({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-5 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-5 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             Cancel
           </button>
@@ -718,7 +718,7 @@ export default function JobForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-6 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting
             ? mode === "create"

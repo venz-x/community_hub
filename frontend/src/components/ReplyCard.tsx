@@ -26,7 +26,7 @@ export default function ReplyCard({
   );
 
   return (
-    <article className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+    <article className="rounded-xl border border-border bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@ export default function ReplyCard({
               {reply.display_name}
             </h3>
             {reply.is_mine && (
-              <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
+              <span className="inline-flex items-center rounded-md border border-accent/40 bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
                 You
               </span>
             )}
@@ -47,11 +47,11 @@ export default function ReplyCard({
 
         <div>
           {reply.agrees_to_pay ? (
-            <span className="inline-flex items-center rounded-full border border-emerald/30 bg-emerald/15 px-2.5 py-1 text-xs font-semibold text-emerald">
+            <span className="inline-flex items-center rounded-md border border-emerald/35 bg-emerald/15 px-2.5 py-1 text-xs font-semibold text-emerald">
               Agreed to listed pay
             </span>
           ) : (
-            <span className="inline-flex items-center rounded-full border border-amber/30 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
+            <span className="inline-flex items-center rounded-md border border-amber/35 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
               Counter: ৳ {(reply.counter_amount ?? 0).toLocaleString()} /{" "}
               {job.pay_unit}
             </span>
@@ -78,7 +78,7 @@ export default function ReplyCard({
               {telHref && (
                 <a
                   href={telHref}
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Call
                 </a>
@@ -86,7 +86,7 @@ export default function ReplyCard({
               {smsHref && (
                 <a
                   href={smsHref}
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   SMS
                 </a>
@@ -96,7 +96,7 @@ export default function ReplyCard({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2 text-xs font-semibold text-emerald transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/35 bg-surface-elevated px-3 py-2 text-xs font-semibold text-emerald transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   WhatsApp
                 </a>
@@ -116,7 +116,7 @@ export default function ReplyCard({
             <button
               type="button"
               onClick={onEdit}
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Edit
             </button>
@@ -125,7 +125,7 @@ export default function ReplyCard({
             <button
               type="button"
               onClick={onDelete}
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-rose/35 bg-rose/10 px-3.5 py-1.5 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-3.5 py-1.5 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Delete
             </button>
@@ -134,7 +134,7 @@ export default function ReplyCard({
             <button
               type="button"
               onClick={onReport}
-              className="inline-flex min-h-10 items-center justify-center rounded-full px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:bg-surface-elevated hover:text-rose focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:bg-surface-elevated hover:text-rose focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Report
             </button>

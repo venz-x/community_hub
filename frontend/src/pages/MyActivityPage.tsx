@@ -208,7 +208,7 @@ export default function MyActivityPage() {
         {authStatus === "authenticated" && (
           <Link
             to="/jobs/new"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             + Post a Job
           </Link>
@@ -218,15 +218,15 @@ export default function MyActivityPage() {
       {(authStatus === "idle" || authStatus === "loading") && (
         <div
           aria-busy="true"
-          className="animate-pulse space-y-4 rounded-2xl border border-border bg-surface p-6"
+          className="animate-pulse space-y-4 rounded-xl border border-border bg-surface p-6"
         >
-          <div className="h-6 w-48 rounded-full bg-surface-elevated" />
-          <div className="h-24 w-full rounded-xl bg-surface-elevated" />
+          <div className="h-6 w-48 rounded-md bg-surface-elevated" />
+          <div className="h-24 w-full rounded-lg bg-surface-elevated" />
         </div>
       )}
 
       {authStatus === "unauthenticated" && (
-        <section className="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <section className="space-y-4 rounded-xl border border-border bg-surface p-5 sm:p-6">
           <div>
             <h2 className="text-base font-semibold text-ink">
               Sign in to view your activity
@@ -253,17 +253,17 @@ export default function MyActivityPage() {
           <div
             role="tablist"
             aria-label="My activity sections"
-            className="inline-flex rounded-full border border-border bg-surface p-1"
+            className="inline-flex rounded-xl border border-border bg-surface-elevated p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "posts"}
               onClick={() => handleSelectTab("posts")}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 activeTab === "posts"
-                  ? "bg-pill-bg text-pill-ink"
-                  : "text-ink-secondary hover:text-ink"
+                  ? "border-border-strong bg-surface text-ink shadow-xs"
+                  : "border-transparent text-ink-secondary hover:text-ink"
               }`}
             >
               My Job Posts
@@ -274,10 +274,10 @@ export default function MyActivityPage() {
               role="tab"
               aria-selected={activeTab === "replies"}
               onClick={() => handleSelectTab("replies")}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 activeTab === "replies"
-                  ? "bg-pill-bg text-pill-ink"
-                  : "text-ink-secondary hover:text-ink"
+                  ? "border-border-strong bg-surface text-ink shadow-xs"
+                  : "border-transparent text-ink-secondary hover:text-ink"
               }`}
             >
               My Replies
@@ -297,10 +297,10 @@ export default function MyActivityPage() {
                       setPostStatus(opt.value);
                       setPostsPage(1);
                     }}
-                    className={`inline-flex min-h-9 items-center rounded-full px-3.5 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    className={`inline-flex min-h-9 items-center rounded-lg border px-3.5 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       selected
-                        ? "bg-accent text-pill-ink"
-                        : "bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                        ? "border-accent bg-accent text-pill-ink"
+                        : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
                     }`}
                   >
                     {opt.label}
@@ -315,10 +315,10 @@ export default function MyActivityPage() {
               {[0, 1].map((idx) => (
                 <div
                   key={idx}
-                  className="animate-pulse rounded-2xl border border-border bg-surface p-5"
+                  className="animate-pulse rounded-xl border border-border bg-surface p-5"
                 >
-                  <div className="h-5 w-2/3 rounded-lg bg-surface-elevated" />
-                  <div className="mt-3 h-4 w-1/3 rounded-lg bg-surface-elevated" />
+                  <div className="h-5 w-2/3 rounded-md bg-surface-elevated" />
+                  <div className="mt-3 h-4 w-1/3 rounded-md bg-surface-elevated" />
                 </div>
               ))}
             </div>
@@ -327,13 +327,13 @@ export default function MyActivityPage() {
           {!loading && error && (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-5"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-5"
             >
               <p className="text-sm font-medium text-rose">{error}</p>
               <button
                 type="button"
                 onClick={() => setRefreshTick((t) => t + 1)}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Retry
               </button>
@@ -344,7 +344,7 @@ export default function MyActivityPage() {
           {!loading && !error && activeTab === "posts" && postsData && (
             <>
               {postsData.items.length === 0 ? (
-                <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+                <div className="rounded-xl border border-border bg-surface p-8 text-center">
                   <p className="text-base font-semibold text-ink">
                     {postStatus === "all"
                       ? "You have not posted any jobs yet"
@@ -363,14 +363,14 @@ export default function MyActivityPage() {
                           setPostStatus("all");
                           setPostsPage(1);
                         }}
-                        className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink"
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink hover:bg-accent-hover"
                       >
                         Show all posts
                       </button>
                     ) : (
                       <Link
                         to="/jobs/new"
-                        className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink"
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink hover:bg-accent-hover"
                       >
                         Post a Job
                       </Link>
@@ -389,19 +389,19 @@ export default function MyActivityPage() {
                     return (
                       <article
                         key={job.id}
-                        className="rounded-2xl border border-border bg-surface p-5"
+                        className="rounded-xl border border-border bg-surface p-5"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="min-w-0 flex-1 space-y-1.5">
                             <div className="flex flex-wrap items-center gap-2">
                               <span
-                                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE_STYLES[job.status]}`}
+                                className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE_STYLES[job.status]}`}
                               >
                                 {STATUS_LABELS[job.status]}
                               </span>
                               <Link
                                 to={`/jobs/${job.id}`}
-                                className="inline-flex items-center rounded-full bg-surface-elevated px-2.5 py-0.5 text-xs font-semibold text-accent hover:bg-surface-hover"
+                                className="inline-flex items-center rounded-md border border-border bg-surface-elevated px-2.5 py-0.5 text-xs font-semibold text-accent hover:bg-surface-hover"
                               >
                                 {replyLabel}
                               </Link>
@@ -426,11 +426,11 @@ export default function MyActivityPage() {
                           </div>
 
                           <div className="flex shrink-0 flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center rounded-full border border-emerald/30 bg-emerald/15 px-3 py-1 text-sm font-bold text-emerald">
+                            <span className="inline-flex items-center rounded-md border border-emerald/35 bg-emerald/15 px-2.5 py-1 text-sm font-bold text-emerald">
                               {job.pay_display}
                             </span>
                             {job.is_negotiable && (
-                              <span className="inline-flex items-center rounded-full border border-amber/30 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
+                              <span className="inline-flex items-center rounded-md border border-amber/35 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
                                 Negotiable
                               </span>
                             )}
@@ -440,7 +440,7 @@ export default function MyActivityPage() {
                         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3.5">
                           <Link
                             to={`/jobs/${job.id}`}
-                            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           >
                             View / Manage
                           </Link>
@@ -453,7 +453,7 @@ export default function MyActivityPage() {
                                 setFillError(null);
                                 setFillingJob(job);
                               }}
-                              className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-4 py-2 text-xs font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                               Mark as Filled
                             </button>
@@ -466,7 +466,7 @@ export default function MyActivityPage() {
                                 setRemoveError(null);
                                 setRemovingJob(job);
                               }}
-                              className="inline-flex min-h-11 items-center justify-center rounded-full border border-rose/35 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                               Remove
                             </button>
@@ -491,7 +491,7 @@ export default function MyActivityPage() {
           {!loading && !error && activeTab === "replies" && repliesData && (
             <>
               {repliesData.items.length === 0 ? (
-                <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+                <div className="rounded-xl border border-border bg-surface p-8 text-center">
                   <p className="text-base font-semibold text-ink">
                     You have not replied to any jobs yet
                   </p>
@@ -500,7 +500,7 @@ export default function MyActivityPage() {
                   </p>
                   <Link
                     to="/"
-                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink"
+                    className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink hover:bg-accent-hover"
                   >
                     Browse Job Posts
                   </Link>
@@ -510,13 +510,13 @@ export default function MyActivityPage() {
                   {repliesData.items.map((reply) => (
                     <article
                       key={reply.id}
-                      className="rounded-2xl border border-border bg-surface p-5"
+                      className="rounded-xl border border-border bg-surface p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0 flex-1 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <span
-                              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE_STYLES[reply.job_status]}`}
+                              className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE_STYLES[reply.job_status]}`}
                             >
                               {STATUS_LABELS[reply.job_status]}
                             </span>
@@ -551,11 +551,11 @@ export default function MyActivityPage() {
 
                         <div>
                           {reply.agrees_to_pay ? (
-                            <span className="inline-flex items-center rounded-full border border-emerald/30 bg-emerald/15 px-2.5 py-1 text-xs font-semibold text-emerald">
+                            <span className="inline-flex items-center rounded-md border border-emerald/35 bg-emerald/15 px-2.5 py-1 text-xs font-semibold text-emerald">
                               Agreed to listed pay
                             </span>
                           ) : (
-                            <span className="inline-flex items-center rounded-full border border-amber/30 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
+                            <span className="inline-flex items-center rounded-md border border-amber/35 bg-amber/15 px-2.5 py-1 text-xs font-semibold text-amber">
                               Counter: ৳{" "}
                               {(reply.counter_amount ?? 0).toLocaleString()} /{" "}
                               {reply.job_pay_unit}

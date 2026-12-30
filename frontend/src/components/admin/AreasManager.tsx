@@ -276,7 +276,7 @@ export default function AreasManager() {
             setIsAdding((prev) => !prev);
             setAddError(null);
           }}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {isAdding ? "Close Form" : "+ Add Area"}
         </button>
@@ -285,7 +285,7 @@ export default function AreasManager() {
       {notice && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
         >
           <span>{notice}</span>
           <button
@@ -302,14 +302,14 @@ export default function AreasManager() {
         <form
           noValidate
           onSubmit={(event) => void handleCreateSubmit(event)}
-          className="space-y-4 rounded-2xl border border-border-strong bg-surface p-5"
+          className="space-y-4 rounded-xl border border-border-strong bg-surface p-5"
         >
           <h3 className="text-base font-bold text-ink">Add New Dhaka Area</h3>
 
           {addError && (
             <p
               role="alert"
-              className="rounded-xl border border-rose/40 bg-rose/15 px-3.5 py-2.5 text-sm font-medium text-rose"
+              className="rounded-lg border border-rose/40 bg-rose/15 px-3.5 py-2.5 text-sm font-medium text-rose"
             >
               {addError}
             </p>
@@ -329,7 +329,7 @@ export default function AreasManager() {
                 value={newName}
                 onChange={(event) => setNewName(event.target.value)}
                 placeholder="e.g., Aftabnagar"
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
             </div>
 
@@ -345,7 +345,7 @@ export default function AreasManager() {
                 type="text"
                 value={newCity}
                 onChange={(event) => setNewCity(event.target.value)}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
             </div>
 
@@ -363,7 +363,7 @@ export default function AreasManager() {
                 value={newSlug}
                 onChange={(event) => setNewSlug(event.target.value)}
                 placeholder={slugPreview || "auto-generated"}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
               {slugPreview && (
                 <p className="mt-1 text-xs text-ink-muted">
@@ -391,14 +391,14 @@ export default function AreasManager() {
                 setAddError(null);
               }}
               disabled={isCreating}
-              className="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isCreating}
-              className="inline-flex min-h-11 items-center rounded-full bg-pill-bg px-5 py-2 text-xs font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+              className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 py-2 text-xs font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
             >
               {isCreating ? "Adding…" : "Save Area"}
             </button>
@@ -406,27 +406,27 @@ export default function AreasManager() {
         </form>
       )}
 
-      <div className="rounded-2xl border border-border bg-surface p-4">
+      <div className="rounded-xl border border-border bg-surface p-4">
         <input
           type="search"
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
           placeholder="Search areas by name or slug…"
           aria-label="Search Dhaka areas"
-          className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
       </div>
 
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
-            className="inline-flex min-h-11 items-center rounded-full border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Retry
           </button>
@@ -438,7 +438,7 @@ export default function AreasManager() {
           {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="h-20 animate-pulse rounded-2xl border border-border bg-surface"
+              className="h-20 animate-pulse rounded-xl border border-border bg-surface"
             />
           ))}
         </div>
@@ -449,7 +449,7 @@ export default function AreasManager() {
             return (
               <article
                 key={area.id}
-                className="rounded-2xl border border-border bg-surface p-4"
+                className="rounded-xl border border-border bg-surface p-4"
               >
                 {isEditingRow ? (
                   <form
@@ -460,7 +460,7 @@ export default function AreasManager() {
                     {editError && (
                       <p
                         role="alert"
-                        className="rounded-xl border border-rose/40 bg-rose/15 px-3 py-2 text-xs font-medium text-rose"
+                        className="rounded-lg border border-rose/40 bg-rose/15 px-3 py-2 text-xs font-medium text-rose"
                       >
                         {editError}
                       </p>
@@ -479,7 +479,7 @@ export default function AreasManager() {
                           type="text"
                           value={editName}
                           onChange={(event) => setEditName(event.target.value)}
-                          className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="mt-1 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         />
                       </div>
 
@@ -495,7 +495,7 @@ export default function AreasManager() {
                           type="text"
                           value={editCity}
                           onChange={(event) => setEditCity(event.target.value)}
-                          className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="mt-1 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         />
                       </div>
 
@@ -511,7 +511,7 @@ export default function AreasManager() {
                           type="text"
                           value={editSlug}
                           onChange={(event) => setEditSlug(event.target.value)}
-                          className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="mt-1 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         />
                       </div>
                     </div>
@@ -524,14 +524,14 @@ export default function AreasManager() {
                           setEditError(null);
                         }}
                         disabled={isSavingEdit}
-                        className="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink"
+                        className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isSavingEdit}
-                        className="inline-flex min-h-11 items-center rounded-full bg-pill-bg px-4 py-2 text-xs font-semibold text-pill-ink transition hover:opacity-90 disabled:opacity-60"
+                        className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-pill-ink transition hover:bg-accent-hover disabled:opacity-60"
                       >
                         {isSavingEdit ? "Saving…" : "Save"}
                       </button>
@@ -545,7 +545,7 @@ export default function AreasManager() {
                           {area.name}
                         </h3>
                         <span
-                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                          className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold ${
                             area.is_active
                               ? "border-emerald/35 bg-emerald/15 text-emerald"
                               : "border-border-strong bg-surface-elevated text-ink-secondary"
@@ -563,7 +563,7 @@ export default function AreasManager() {
                       <button
                         type="button"
                         onClick={() => startEdit(area)}
-                        className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         Edit
                       </button>
@@ -575,7 +575,7 @@ export default function AreasManager() {
                             setDisableError(null);
                             setPendingDisableArea(area);
                           }}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           Disable
                         </button>
@@ -584,7 +584,7 @@ export default function AreasManager() {
                           type="button"
                           disabled={enablingAreaId === area.id}
                           onClick={() => void handleEnableArea(area)}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald/40 bg-emerald/10 px-4 py-2 text-xs font-semibold text-emerald transition hover:bg-emerald/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+                          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/40 bg-emerald/10 px-4 py-2 text-xs font-semibold text-emerald transition hover:bg-emerald/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
                         >
                           {enablingAreaId === area.id ? "Enabling…" : "Enable"}
                         </button>
@@ -597,7 +597,7 @@ export default function AreasManager() {
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+        <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-base font-semibold text-ink">
             No areas match &ldquo;{debouncedQuery}&rdquo;
           </p>

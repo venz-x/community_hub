@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark slate-navy surface hierarchy extracted from frontend/design/image.png */
-  --color-canvas: #06141d;
-  --color-surface: #1b2730;
-  --color-surface-elevated: #28343e;
-  --color-surface-hover: #313f4b;
+  /* Dim charcoal-slate surface hierarchy extracted from frontend/design/img02.png */
+  --color-canvas: #2a303c;
+  --color-surface: #222732;
+  --color-surface-elevated: #1b2029;
+  --color-surface-hover: #333b4a;
 
-  /* Borders & dividers */
-  --color-border: #2a3844;
-  --color-border-strong: #3d4f5f;
+  /* Crisp low-glare hairline borders */
+  --color-border: #384152;
+  --color-border-strong: #4b576d;
 
-  /* Ink hierarchy (WCAG AA compliant on canvas, surface, and surface-elevated) */
-  --color-ink: #f1f5f9;
-  --color-ink-secondary: #c2ced8;
-  --color-ink-muted: #9aa8b5;
+  /* Ink hierarchy (WCAG AA compliant >= 4.5:1 across all surfaces) */
+  --color-ink: #e2edf3;
+  --color-ink-secondary: #b7c6d4;
+  --color-ink-muted: #9aaaba;
 
-  /* Brand & high-contrast pill tokens */
-  --color-accent: #1d9bf0;
-  --color-accent-hover: #38adf8;
-  --color-pill-bg: #ffffff;
-  --color-pill-ink: #06141d;
+  /* Brand mint-teal accent & high-contrast CTA ink */
+  --color-accent: #2adba9;
+  --color-accent-hover: #4ce8bc;
+  --color-pill-bg: #e6f0f5;
+  --color-pill-ink: #151a22;
 
-  /* Semantic accents */
-  --color-emerald: #2ed47a;
-  --color-amber: #f5b731;
-  --color-rose: #f45d6f;
+  /* Semantic accents (WCAG AA compliant on surface, canvas, and tinted alerts) */
+  --color-emerald: #4ade80;
+  --color-amber: #fbbf24;
+  --color-rose: #ff8598;
 
   /* Font stack */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,

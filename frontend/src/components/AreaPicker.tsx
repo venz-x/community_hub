@@ -143,7 +143,7 @@ export default function AreaPicker({
         aria-describedby={ariaDescribedBy}
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border bg-surface-elevated px-3.5 py-2 text-left text-sm transition hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border bg-surface-elevated px-3.5 py-2 text-left text-sm transition hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 ${
           invalid ? "border-rose" : "border-border"
         } ${selectedArea ? "text-ink" : "text-ink-secondary"}`}
       >
@@ -158,7 +158,7 @@ export default function AreaPicker({
       {isOpen && (
         <div
           onKeyDown={handleKeyDown}
-          className="absolute left-0 right-0 z-40 mt-2 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl"
+          className="absolute left-0 right-0 z-40 mt-2 overflow-hidden rounded-xl border border-border-strong bg-surface shadow-2xl"
         >
           <div className="border-b border-border p-2.5">
             <input
@@ -168,7 +168,7 @@ export default function AreaPicker({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search area (e.g. Mirpur, Dhanmondi)…"
               aria-label="Search Dhaka areas"
-              className="min-h-10 w-full rounded-xl border border-border bg-surface-elevated px-3 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="min-h-10 w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             />
           </div>
 
@@ -184,10 +184,10 @@ export default function AreaPicker({
                 aria-selected={selectedAreaId === null}
                 onClick={() => handleChoose(null)}
                 onMouseEnter={() => setHighlightedIndex(0)}
-                className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
+                className={`flex min-h-11 cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm transition ${
                   highlightedIndex === 0
                     ? "bg-surface-hover text-ink"
-                    : "text-ink-secondary hover:bg-surface-elevated hover:text-ink"
+                    : "text-ink-secondary hover:bg-surface-hover hover:text-ink"
                 }`}
               >
                 <span className="font-medium">All Dhaka</span>
@@ -210,10 +210,10 @@ export default function AreaPicker({
                   aria-selected={isSelected}
                   onClick={() => handleChoose(area.id)}
                   onMouseEnter={() => setHighlightedIndex(optionIndex)}
-                  className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
+                  className={`flex min-h-11 cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm transition ${
                     isHighlighted
                       ? "bg-surface-hover text-ink"
-                      : "text-ink-secondary hover:bg-surface-elevated hover:text-ink"
+                      : "text-ink-secondary hover:bg-surface-hover hover:text-ink"
                   }`}
                 >
                   <span className="truncate font-medium text-ink">

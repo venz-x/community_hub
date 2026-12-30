@@ -153,7 +153,7 @@ export default function UsersManager() {
       {notice && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
         >
           <span>{notice}</span>
           <button
@@ -166,14 +166,14 @@ export default function UsersManager() {
         </div>
       )}
 
-      <div className="grid gap-3 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3">
+      <div className="grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-3">
         <input
           type="search"
           value={searchInput}
           onChange={(event) => setSearchInput(event.target.value)}
           placeholder="Search name or email…"
           aria-label="Search users"
-          className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
 
         <select
@@ -183,7 +183,7 @@ export default function UsersManager() {
             setRoleFilter(event.target.value as RoleFilter);
             setPage(1);
           }}
-          className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <option value="all">All Roles</option>
           <option value="user">User</option>
@@ -198,7 +198,7 @@ export default function UsersManager() {
             setBanFilter(event.target.value as BanFilter);
             setPage(1);
           }}
-          className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <option value="all">All Accounts</option>
           <option value="active">Active Only</option>
@@ -209,13 +209,13 @@ export default function UsersManager() {
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
-            className="inline-flex min-h-11 items-center rounded-full border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Retry
           </button>
@@ -227,7 +227,7 @@ export default function UsersManager() {
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
-              className="h-24 animate-pulse rounded-2xl border border-border bg-surface"
+              className="h-24 animate-pulse rounded-xl border border-border bg-surface"
             />
           ))}
         </div>
@@ -239,7 +239,7 @@ export default function UsersManager() {
               return (
                 <article
                   key={account.id}
-                  className="rounded-2xl border border-border bg-surface p-4 sm:p-5"
+                  className="rounded-xl border border-border bg-surface p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="min-w-0 flex-1 space-y-1">
@@ -248,15 +248,15 @@ export default function UsersManager() {
                           {account.name}
                         </h3>
                         {isSelf && (
-                          <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
+                          <span className="inline-flex items-center rounded-md border border-accent/40 bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
                             You
                           </span>
                         )}
-                        <span className="inline-flex items-center rounded-full border border-border-strong bg-surface-elevated px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-ink-secondary">
+                        <span className="inline-flex items-center rounded-md border border-border-strong bg-surface-elevated px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                           {account.role}
                         </span>
                         {account.is_banned && (
-                          <span className="inline-flex items-center rounded-full border border-rose/40 bg-rose/15 px-2.5 py-0.5 text-xs font-semibold text-rose">
+                          <span className="inline-flex items-center rounded-md border border-rose/40 bg-rose/15 px-2 py-0.5 text-xs font-semibold text-rose">
                             Suspended
                           </span>
                         )}
@@ -289,7 +289,7 @@ export default function UsersManager() {
                             nextRole,
                           });
                         }}
-                        className="min-h-11 rounded-xl border border-border-strong bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-55"
+                        className="min-h-11 rounded-lg border border-border-strong bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-55"
                       >
                         <option value="user">User</option>
                         <option value="mod">Moderator</option>
@@ -306,7 +306,7 @@ export default function UsersManager() {
                             nextBanned: !account.is_banned,
                           });
                         }}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-55 ${
+                        className={`inline-flex min-h-11 items-center justify-center rounded-lg border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-55 ${
                           account.is_banned
                             ? "border-emerald/40 bg-emerald/10 text-emerald hover:bg-emerald/20"
                             : "border-rose/40 bg-rose/10 text-rose hover:bg-rose/20"
@@ -329,7 +329,7 @@ export default function UsersManager() {
           />
         </>
       ) : (
-        <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+        <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-base font-semibold text-ink">
             No users match these filters
           </p>

@@ -54,17 +54,17 @@ export default function AdminPage() {
   if (authStatus === "idle" || authStatus === "loading") {
     return (
       <section aria-label="Loading admin panel" className="space-y-4">
-        <div className="h-24 animate-pulse rounded-2xl border border-border bg-surface" />
-        <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface" />
+        <div className="h-24 animate-pulse rounded-xl border border-border bg-surface" />
+        <div className="h-64 animate-pulse rounded-xl border border-border bg-surface" />
       </section>
     );
   }
 
   if (authStatus === "unauthenticated" || !user) {
     return (
-      <section className="mx-auto max-w-xl space-y-5 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <section className="mx-auto max-w-xl space-y-5 rounded-xl border border-border bg-surface p-6 sm:p-8">
         <div>
-          <p className="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+          <p className="inline-flex items-center rounded-md border border-accent/35 bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
             Staff Sign-In Required
           </p>
           <h1 className="mt-3 text-2xl font-bold text-ink">
@@ -92,8 +92,8 @@ export default function AdminPage() {
 
   if (!isStaff) {
     return (
-      <section className="mx-auto max-w-xl space-y-4 rounded-2xl border border-rose/35 bg-surface p-6 sm:p-8">
-        <p className="inline-flex items-center rounded-full border border-rose/40 bg-rose/15 px-3 py-1 text-xs font-semibold text-rose">
+      <section className="mx-auto max-w-xl space-y-4 rounded-xl border border-rose/40 bg-surface p-6 sm:p-8">
+        <p className="inline-flex items-center rounded-md border border-rose/40 bg-rose/15 px-2.5 py-1 text-xs font-semibold text-rose">
           403 · Access Denied
         </p>
         <h1 className="text-2xl font-bold text-ink">Access denied</h1>
@@ -104,7 +104,7 @@ export default function AdminPage() {
         </p>
         <Link
           to="/"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           ← Back to Explore
         </Link>
@@ -114,13 +114,13 @@ export default function AdminPage() {
 
   return (
     <section className="space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-5 sm:p-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-bold text-ink">
               Admin &amp; Moderation Panel
             </h1>
-            <span className="inline-flex items-center rounded-full border border-accent/35 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-accent">
+            <span className="inline-flex items-center rounded-md border border-accent/35 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-accent">
               {user.role}
             </span>
           </div>
@@ -135,7 +135,7 @@ export default function AdminPage() {
       <div
         role="tablist"
         aria-label="Admin sections"
-        className="flex flex-wrap gap-2 rounded-2xl border border-border bg-surface p-2"
+        className="flex flex-wrap gap-1.5 rounded-xl border border-border bg-surface-elevated p-1.5"
       >
         {visibleTabs.map((tab) => {
           const isSelected = activeTab === tab.id;
@@ -148,10 +148,10 @@ export default function AdminPage() {
               aria-selected={isSelected}
               aria-controls={`admin-panel-${tab.id}`}
               onClick={() => handleSelectTab(tab.id)}
-              className={`inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-11 items-center justify-center rounded-lg border px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isSelected
-                  ? "bg-pill-bg text-pill-ink"
-                  : "text-ink-secondary hover:bg-surface-elevated hover:text-ink"
+                  ? "border-border-strong bg-surface text-ink shadow-xs"
+                  : "border-transparent text-ink-secondary hover:bg-surface/60 hover:text-ink"
               }`}
             >
               {tab.label}

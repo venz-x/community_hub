@@ -212,7 +212,7 @@ export default function ReportsQueue() {
       {notice && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
         >
           <span>{notice}</span>
           <button
@@ -228,7 +228,7 @@ export default function ReportsQueue() {
       {alertBanner && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber/40 bg-amber/15 px-4 py-3 text-sm font-medium text-amber"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber/40 bg-amber/15 px-4 py-3 text-sm font-medium text-amber"
         >
           <span>{alertBanner}</span>
           <button
@@ -241,7 +241,7 @@ export default function ReportsQueue() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4">
         <div className="flex flex-wrap items-center gap-2">
           {STATUS_TABS.map((opt) => {
             const active = statusFilter === opt.value;
@@ -254,10 +254,10 @@ export default function ReportsQueue() {
                   setStatusFilter(opt.value);
                   setPage(1);
                 }}
-                className={`inline-flex min-h-11 items-center rounded-full px-4 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`inline-flex min-h-11 items-center rounded-lg border px-4 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   active
-                    ? "bg-pill-bg text-pill-ink"
-                    : "border border-border-strong bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                    ? "border-accent bg-accent text-pill-ink"
+                    : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
                 }`}
               >
                 {opt.label}
@@ -275,7 +275,7 @@ export default function ReportsQueue() {
               setTargetTypeFilter(event.target.value as TargetTypeFilter);
               setPage(1);
             }}
-            className="min-h-11 rounded-xl border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="min-h-11 rounded-lg border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {TARGET_TYPE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -289,13 +289,13 @@ export default function ReportsQueue() {
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
-            className="inline-flex min-h-11 items-center rounded-full border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Retry
           </button>
@@ -307,7 +307,7 @@ export default function ReportsQueue() {
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
-              className="h-36 animate-pulse rounded-2xl border border-border bg-surface"
+              className="h-36 animate-pulse rounded-xl border border-border bg-surface"
             />
           ))}
         </div>
@@ -326,16 +326,16 @@ export default function ReportsQueue() {
               return (
                 <article
                   key={report.id}
-                  className="rounded-2xl border border-border bg-surface p-4 sm:p-5"
+                  className="rounded-xl border border-border bg-surface p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center rounded-full border border-accent/35 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
+                        <span className="inline-flex items-center rounded-md border border-accent/35 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
                           {TARGET_TYPE_LABELS[report.target_type]}
                         </span>
                         <span
-                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${statusTone}`}
+                          className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold capitalize ${statusTone}`}
                         >
                           {report.status}
                         </span>
@@ -360,7 +360,7 @@ export default function ReportsQueue() {
                                 {report.target_summary.label}
                               </span>
                             )}
-                            <span className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2 py-0.5 text-xs font-medium capitalize text-ink-secondary">
+                            <span className="inline-flex items-center rounded-md border border-border bg-surface-elevated px-2 py-0.5 text-xs font-medium capitalize text-ink-secondary">
                               {report.target_summary.status}
                             </span>
                           </>
@@ -371,7 +371,7 @@ export default function ReportsQueue() {
                         )}
                       </div>
 
-                      <p className="rounded-xl border border-border bg-surface-elevated px-3.5 py-2.5 text-sm leading-6 text-ink">
+                      <p className="rounded-lg border border-border bg-surface-elevated px-3.5 py-2.5 text-sm leading-6 text-ink">
                         {report.reason}
                       </p>
 
@@ -409,7 +409,7 @@ export default function ReportsQueue() {
                               removeTarget: false,
                             });
                           }}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           Dismiss
                         </button>
@@ -423,7 +423,7 @@ export default function ReportsQueue() {
                               removeTarget: false,
                             });
                           }}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald/40 bg-emerald/10 px-4 py-2 text-xs font-semibold text-emerald transition hover:bg-emerald/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/40 bg-emerald/10 px-4 py-2 text-xs font-semibold text-emerald transition hover:bg-emerald/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           Resolve (Keep Item)
                         </button>
@@ -437,7 +437,7 @@ export default function ReportsQueue() {
                               removeTarget: true,
                             });
                           }}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           Resolve &amp; Remove Item
                         </button>
@@ -457,7 +457,7 @@ export default function ReportsQueue() {
           />
         </>
       ) : (
-        <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+        <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-base font-semibold text-ink">
             No reports in this queue
           </p>

@@ -304,12 +304,12 @@ export default function HomePage() {
 
       <section
         aria-label="Search and filter"
-        className="space-y-4 rounded-2xl border border-border bg-surface p-4 sm:p-5"
+        className="space-y-4 rounded-xl border border-border bg-surface p-4 sm:p-5"
       >
         {metaStatus === "error" && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose/40 bg-rose/15 px-4 py-3 text-sm"
           >
             <p className="font-medium text-rose">
               {metaError || "Unable to load Dhaka areas and categories."}
@@ -317,7 +317,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => void loadMetadata(true)}
-              className="inline-flex min-h-10 items-center justify-center rounded-full bg-pill-bg px-4 py-1.5 text-xs font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-accent px-4 py-1.5 text-xs font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Retry
             </button>
@@ -345,7 +345,7 @@ export default function HomePage() {
                   : "Search Worker Hubs, skills, or landmarks…"
               }
               aria-label="Search listings"
-              className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated py-2 pl-3.5 pr-11 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="min-h-11 w-full rounded-lg border border-border bg-surface-elevated py-2 pl-3.5 pr-11 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             />
             {searchInput && (
               <button
@@ -355,7 +355,7 @@ export default function HomePage() {
                   setSearchQuery("");
                 }}
                 aria-label="Clear search query"
-                className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-sm text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-sm text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 ×
               </button>
@@ -365,16 +365,16 @@ export default function HomePage() {
 
         <div
           aria-label="Work categories"
-          className="flex items-center gap-2 overflow-x-auto pb-1"
+          className="flex max-w-full items-center gap-2 overflow-x-auto pb-1"
         >
           <button
             type="button"
             onClick={() => setCategory(null)}
             aria-pressed={selectedCategory === null}
-            className={`inline-flex min-h-10 shrink-0 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               selectedCategory === null
-                ? "bg-pill-bg text-pill-ink"
-                : "bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                ? "border-accent bg-accent text-pill-ink"
+                : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
             }`}
           >
             All categories
@@ -388,10 +388,10 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setCategory(isSelected ? null : cat)}
                 aria-pressed={isSelected}
-                className={`inline-flex min-h-10 shrink-0 items-center rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`inline-flex min-h-10 shrink-0 items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isSelected
-                    ? "bg-pill-bg text-pill-ink"
-                    : "bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                    ? "border-accent bg-accent text-pill-ink"
+                    : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
                 }`}
               >
                 {cat}
@@ -407,10 +407,10 @@ export default function HomePage() {
               type="button"
               onClick={() => setPayUnit(null)}
               aria-pressed={payUnit === null}
-              className={`inline-flex min-h-9 items-center rounded-full px-3 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-9 items-center rounded-lg border px-3 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 payUnit === null
-                  ? "bg-accent text-pill-ink"
-                  : "bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                  ? "border-accent bg-accent text-pill-ink"
+                  : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
               }`}
             >
               All
@@ -423,10 +423,10 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setPayUnit(isSelected ? null : unit)}
                   aria-pressed={isSelected}
-                  className={`inline-flex min-h-9 items-center rounded-full px-3 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`inline-flex min-h-9 items-center rounded-lg border px-3 py-1 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isSelected
-                      ? "bg-accent text-pill-ink"
-                      : "bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                      ? "border-accent bg-accent text-pill-ink"
+                      : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
                   }`}
                 >
                   {PAY_UNIT_LABELS[unit]}
@@ -438,7 +438,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="ml-auto inline-flex min-h-9 items-center rounded-full px-3 py-1 text-xs font-semibold text-accent transition hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="ml-auto inline-flex min-h-9 items-center rounded-lg px-3 py-1 text-xs font-semibold text-accent transition hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Clear filters
               </button>
@@ -451,7 +451,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex min-h-9 items-center rounded-full px-3 py-1 text-xs font-semibold text-accent transition hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-9 items-center rounded-lg px-3 py-1 text-xs font-semibold text-accent transition hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Clear filters
             </button>
@@ -464,24 +464,24 @@ export default function HomePage() {
           <div
             role="tablist"
             aria-label="Browse listings"
-            className="inline-flex rounded-full border border-border bg-surface p-1"
+            className="inline-flex rounded-xl border border-border bg-surface-elevated p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "jobs"}
               onClick={() => setTab("jobs")}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 activeTab === "jobs"
-                  ? "bg-pill-bg text-pill-ink"
-                  : "text-ink-secondary hover:text-ink"
+                  ? "border-border-strong bg-surface text-ink shadow-xs"
+                  : "border-transparent text-ink-secondary hover:text-ink"
               }`}
             >
               <span>Job Posts</span>
               {activeTab === "jobs" &&
                 jobsData !== null &&
                 !listLoading && (
-                  <span className="rounded-full bg-canvas/15 px-2 py-0.5 text-xs font-bold">
+                  <span className="rounded-md bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent">
                     {jobsData.total}
                   </span>
                 )}
@@ -492,17 +492,17 @@ export default function HomePage() {
               role="tab"
               aria-selected={activeTab === "hubs"}
               onClick={() => setTab("hubs")}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-4 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 activeTab === "hubs"
-                  ? "bg-pill-bg text-pill-ink"
-                  : "text-ink-secondary hover:text-ink"
+                  ? "border-border-strong bg-surface text-ink shadow-xs"
+                  : "border-transparent text-ink-secondary hover:text-ink"
               }`}
             >
               <span>Worker Hubs</span>
               {activeTab === "hubs" &&
                 hubsData !== null &&
                 !listLoading && (
-                  <span className="rounded-full bg-canvas/15 px-2 py-0.5 text-xs font-bold">
+                  <span className="rounded-md bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent">
                     {hubsData.total}
                   </span>
                 )}
@@ -529,13 +529,13 @@ export default function HomePage() {
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="animate-pulse rounded-2xl border border-border bg-surface p-5"
+                className="animate-pulse rounded-xl border border-border bg-surface p-5"
               >
-                <div className="h-5 w-2/3 rounded-lg bg-surface-elevated" />
-                <div className="mt-3 h-4 w-1/3 rounded-lg bg-surface-elevated" />
+                <div className="h-5 w-2/3 rounded-md bg-surface-elevated" />
+                <div className="mt-3 h-4 w-1/3 rounded-md bg-surface-elevated" />
                 <div className="mt-4 flex gap-2">
-                  <div className="h-7 w-24 rounded-full bg-surface-elevated" />
-                  <div className="h-7 w-20 rounded-full bg-surface-elevated" />
+                  <div className="h-7 w-24 rounded-md bg-surface-elevated" />
+                  <div className="h-7 w-20 rounded-md bg-surface-elevated" />
                 </div>
               </div>
             ))}
@@ -545,13 +545,13 @@ export default function HomePage() {
         {!listLoading && !waitingForAreaMeta && listError && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-5"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-5"
           >
             <p className="text-sm font-medium text-rose">{listError}</p>
             <button
               type="button"
               onClick={() => setRetryNonce((n) => n + 1)}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Retry
             </button>
@@ -564,7 +564,7 @@ export default function HomePage() {
           activeTab === "jobs" &&
           jobsData &&
           (jobsData.items.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+            <div className="rounded-xl border border-border bg-surface p-8 text-center">
               <p className="text-base font-semibold text-ink">
                 No matching job posts found
               </p>
@@ -575,7 +575,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Clear filters
                 </button>
@@ -595,7 +595,7 @@ export default function HomePage() {
           activeTab === "hubs" &&
           hubsData &&
           (hubsData.items.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+            <div className="rounded-xl border border-border bg-surface p-8 text-center">
               <p className="text-base font-semibold text-ink">
                 No matching Worker Hubs found
               </p>
@@ -607,7 +607,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Clear filters
                 </button>

@@ -238,7 +238,7 @@ export default function HubForm({
     <form
       noValidate
       onSubmit={(event) => void handleSubmit(event)}
-      className="space-y-5 rounded-2xl border border-border-strong bg-surface p-5 sm:p-6"
+      className="space-y-5 rounded-xl border border-border-strong bg-surface p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
         <div>
@@ -254,7 +254,7 @@ export default function HubForm({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
           >
             Cancel
           </button>
@@ -264,7 +264,7 @@ export default function HubForm({
       {serverError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm font-medium text-rose"
+          className="rounded-lg border border-rose/40 bg-rose/15 px-4 py-3 text-sm font-medium text-rose"
         >
           {serverError}
         </div>
@@ -292,7 +292,7 @@ export default function HubForm({
             placeholder="e.g., Mirpur 10 Construction & Moving Group"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "hub-name-error" : undefined}
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.name ? "border-rose" : "border-border"
             }`}
           />
@@ -365,7 +365,7 @@ export default function HubForm({
             id="hub-status"
             value={status}
             onChange={(event) => setStatus(event.target.value as WorkerHubStatus)}
-            className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-1.5 min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <option value="active">Active (visible in public directory)</option>
             <option value="inactive">Inactive (hidden from public)</option>
@@ -392,7 +392,7 @@ export default function HubForm({
             placeholder="e.g., East side of Mirpur 10 roundabout"
             aria-invalid={Boolean(errors.landmark)}
             aria-describedby={errors.landmark ? "hub-landmark-error" : undefined}
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.landmark ? "border-rose" : "border-border"
             }`}
           />
@@ -426,10 +426,10 @@ export default function HubForm({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => toggleSkill(category)}
-                  className={`inline-flex min-h-11 items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`inline-flex min-h-11 items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isSelected
-                      ? "border-accent bg-accent/20 text-ink"
-                      : "border-border-strong bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                      ? "border-accent bg-accent text-pill-ink"
+                      : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
                   }`}
                 >
                   {category}
@@ -466,7 +466,7 @@ export default function HubForm({
             aria-describedby={
               errors.approx_workers ? "hub-approx-workers-error" : undefined
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.approx_workers ? "border-rose" : "border-border"
             }`}
           />
@@ -503,7 +503,7 @@ export default function HubForm({
             aria-describedby={
               errors.usual_hours ? "hub-usual-hours-error" : undefined
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.usual_hours ? "border-rose" : "border-border"
             }`}
           />
@@ -539,7 +539,7 @@ export default function HubForm({
             aria-describedby={
               errors.coordinator_name ? "hub-coordinator-name-error" : undefined
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.coordinator_name ? "border-rose" : "border-border"
             }`}
           />
@@ -577,7 +577,7 @@ export default function HubForm({
                 ? "hub-coordinator-phone-error"
                 : "hub-coordinator-phone-hint"
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.coordinator_phone ? "border-rose" : "border-border"
             }`}
           />
@@ -624,7 +624,7 @@ export default function HubForm({
             placeholder="Helpful context about crew availability, tools brought, or best time to call."
             aria-invalid={Boolean(errors.notes)}
             aria-describedby={errors.notes ? "hub-notes-error" : undefined}
-            className={`mt-1.5 w-full rounded-xl border bg-surface-elevated px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.notes ? "border-rose" : "border-border"
             }`}
           />
@@ -642,7 +642,7 @@ export default function HubForm({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
           >
             Cancel
           </button>
@@ -650,7 +650,7 @@ export default function HubForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting
             ? mode === "create"

@@ -19,7 +19,7 @@ export default function HubCard({ hub }: HubCardProps) {
   const waHref = safeContactHref("whatsapp", hub.contact_links?.whatsapp);
 
   return (
-    <article className="rounded-2xl border border-border bg-surface p-5 transition hover:border-border-strong">
+    <article className="rounded-xl border border-border bg-surface p-5 transition hover:border-border-strong">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold leading-snug text-ink">
@@ -56,13 +56,13 @@ export default function HubCard({ hub }: HubCardProps) {
           {visibleSkills.map((skill) => (
             <span
               key={skill}
-              className="inline-flex items-center rounded-full bg-surface-elevated px-3 py-1 text-xs font-medium text-ink-secondary"
+              className="inline-flex items-center rounded-md border border-border bg-surface-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary"
             >
               {skill}
             </span>
           ))}
           {extraSkillsCount > 0 && (
-            <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-1 text-xs font-medium text-ink-muted">
+            <span className="inline-flex items-center rounded-md border border-border-strong px-2.5 py-1 text-xs font-medium text-ink-muted">
               +{extraSkillsCount} more
             </span>
           )}
@@ -74,12 +74,12 @@ export default function HubCard({ hub }: HubCardProps) {
           {telHref ? (
             <a
               href={telHref}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2 text-sm font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Call
             </a>
           ) : (
-            <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated/50 px-3 py-2 text-sm text-ink-muted">
+            <span className="inline-flex min-h-11 items-center justify-center rounded-lg bg-surface-elevated/50 px-3 py-2 text-sm text-ink-muted">
               Call
             </span>
           )}
@@ -87,12 +87,12 @@ export default function HubCard({ hub }: HubCardProps) {
           {smsHref ? (
             <a
               href={smsHref}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2 text-sm font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               SMS
             </a>
           ) : (
-            <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated/50 px-3 py-2 text-sm text-ink-muted">
+            <span className="inline-flex min-h-11 items-center justify-center rounded-lg bg-surface-elevated/50 px-3 py-2 text-sm text-ink-muted">
               SMS
             </span>
           )}
@@ -102,12 +102,12 @@ export default function HubCard({ hub }: HubCardProps) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated px-3 py-2 text-sm font-semibold text-emerald transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/35 bg-surface-elevated px-3 py-2 text-sm font-semibold text-emerald transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               WhatsApp
             </a>
           ) : (
-            <span className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-elevated/50 px-3 py-2 text-sm text-ink-muted">
+            <span className="inline-flex min-h-11 items-center justify-center rounded-lg bg-surface-elevated/50 px-3 py-2 text-sm text-ink-muted">
               WhatsApp
             </span>
           )}

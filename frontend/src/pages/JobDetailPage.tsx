@@ -338,11 +338,11 @@ export default function JobDetailPage() {
         </Link>
         <div
           aria-busy="true"
-          className="animate-pulse space-y-4 rounded-2xl border border-border bg-surface p-6"
+          className="animate-pulse space-y-4 rounded-xl border border-border bg-surface p-6"
         >
-          <div className="h-6 w-24 rounded-full bg-surface-elevated" />
-          <div className="h-7 w-2/3 rounded-lg bg-surface-elevated" />
-          <div className="h-20 w-full rounded-xl bg-surface-elevated" />
+          <div className="h-6 w-24 rounded-md bg-surface-elevated" />
+          <div className="h-7 w-2/3 rounded-md bg-surface-elevated" />
+          <div className="h-20 w-full rounded-lg bg-surface-elevated" />
         </div>
       </div>
     );
@@ -361,26 +361,26 @@ export default function JobDetailPage() {
         {jobError ? (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-6"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-6"
           >
             <p className="text-sm font-medium text-rose">{jobError}</p>
             <button
               type="button"
               onClick={() => setRefreshTick((t) => t + 1)}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Retry
             </button>
           </div>
         ) : (
-          <section className="rounded-2xl border border-border bg-surface p-8 text-center">
+          <section className="rounded-xl border border-border bg-surface p-8 text-center">
             <h1 className="text-xl font-bold text-ink">Job post unavailable</h1>
             <p className="mt-2 text-sm text-ink-secondary">
               This job post could not be found or has been removed.
             </p>
             <Link
               to="/"
-              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Browse open Dhaka jobs
             </Link>
@@ -426,7 +426,7 @@ export default function JobDetailPage() {
         <div
           role="status"
           aria-live="polite"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm"
         >
           <p className="font-medium text-emerald">
             Your job post is live in {job.area.name}! Share the link or wait for
@@ -451,7 +451,7 @@ export default function JobDetailPage() {
           {metaStatus === "error" ? (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-5"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-5"
             >
               <p className="text-sm font-medium text-rose">
                 {metaError || "Unable to load Dhaka areas and categories."}
@@ -459,14 +459,14 @@ export default function JobDetailPage() {
               <button
                 type="button"
                 onClick={() => void loadMetadata(true)}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink"
               >
                 Retry
               </button>
             </div>
           ) : metaStatus !== "ready" && areas.length === 0 ? (
-            <div className="animate-pulse rounded-2xl border border-border bg-surface p-6">
-              <div className="h-11 w-full rounded-xl bg-surface-elevated" />
+            <div className="animate-pulse rounded-xl border border-border bg-surface p-6">
+              <div className="h-11 w-full rounded-lg bg-surface-elevated" />
             </div>
           ) : (
             <JobForm
@@ -485,17 +485,17 @@ export default function JobDetailPage() {
           )}
         </section>
       ) : (
-        <article className="space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <article className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
           {/* Header */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold ${STATUS_BADGE_STYLES[job.status]}`}
+                className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGE_STYLES[job.status]}`}
               >
                 {STATUS_LABELS[job.status]}
               </span>
               {isAuthor && (
-                <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
+                <span className="inline-flex items-center rounded-md border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
                   Your post
                 </span>
               )}
@@ -517,12 +517,12 @@ export default function JobDetailPage() {
           </div>
 
           {/* Pay Highlight */}
-          <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-emerald/25 bg-emerald/10 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-2.5 rounded-lg border border-emerald/30 bg-emerald/10 px-4 py-3">
             <span className="text-lg font-bold text-emerald">
               {job.pay_display}
             </span>
             {job.is_negotiable && (
-              <span className="inline-flex items-center rounded-full border border-amber/30 bg-amber/15 px-2.5 py-0.5 text-xs font-semibold text-amber">
+              <span className="inline-flex items-center rounded-md border border-amber/35 bg-amber/15 px-2.5 py-0.5 text-xs font-semibold text-amber">
                 Negotiable
               </span>
             )}
@@ -532,16 +532,16 @@ export default function JobDetailPage() {
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
             <Link
               to={`/?cat=${encodeURIComponent(job.category)}`}
-              className="inline-flex min-h-9 items-center rounded-full bg-surface-elevated px-3.5 py-1 font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface-elevated px-3 py-1 font-semibold text-ink-secondary transition hover:border-border-strong hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {job.category}
             </Link>
-            <span className="inline-flex min-h-9 items-center rounded-full bg-surface-elevated px-3 py-1">
+            <span className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface-elevated px-3 py-1">
               {job.workers_needed}{" "}
               {job.workers_needed === 1 ? "worker" : "workers"} needed
             </span>
             {job.work_date && (
-              <span className="inline-flex min-h-9 items-center rounded-full bg-surface-elevated px-3 py-1">
+              <span className="inline-flex min-h-9 items-center rounded-md border border-border bg-surface-elevated px-3 py-1">
                 Work date: {formatShortDate(job.work_date)}
               </span>
             )}
@@ -568,7 +568,7 @@ export default function JobDetailPage() {
           {/* Poster Contact */}
           <section
             aria-label="Poster contact"
-            className="space-y-3 rounded-2xl border border-border-strong bg-canvas/60 p-4"
+            className="space-y-3 rounded-xl border border-border bg-surface-elevated p-4"
           >
             <h2 className="text-sm font-semibold text-ink">Poster Contact</h2>
 
@@ -590,7 +590,7 @@ export default function JobDetailPage() {
                   {telHref && (
                     <a
                       href={telHref}
-                      className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-4 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Call
                     </a>
@@ -598,7 +598,7 @@ export default function JobDetailPage() {
                   {smsHref && (
                     <a
                       href={smsHref}
-                      className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       SMS
                     </a>
@@ -608,7 +608,7 @@ export default function JobDetailPage() {
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald/40 bg-emerald/15 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/40 bg-emerald/15 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       WhatsApp
                     </a>
@@ -634,7 +634,7 @@ export default function JobDetailPage() {
                 <button
                   type="button"
                   onClick={() => setShareOpen(true)}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Share
                 </button>
@@ -647,7 +647,7 @@ export default function JobDetailPage() {
                     setEditJobError(null);
                     setIsEditingJob(true);
                   }}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Edit
                 </button>
@@ -661,7 +661,7 @@ export default function JobDetailPage() {
                       setFillError(null);
                       setConfirmFillOpen(true);
                     }}
-                    className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-4 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Mark as Filled
                   </button>
@@ -674,7 +674,7 @@ export default function JobDetailPage() {
                     setRemoveError(null);
                     setConfirmRemoveOpen(true);
                   }}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-rose/35 bg-rose/10 px-4 py-2 text-sm font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-4 py-2 text-sm font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Remove Post
                 </button>
@@ -685,7 +685,7 @@ export default function JobDetailPage() {
               <button
                 type="button"
                 onClick={() => setReportJobOpen(true)}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-rose/35 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-rose/40 bg-rose/10 px-4 py-2 text-xs font-semibold text-rose transition hover:bg-rose/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Report post
               </button>
@@ -714,7 +714,7 @@ export default function JobDetailPage() {
         {job.status === "open" && (
           <div>
             {authStatus !== "authenticated" ? (
-              <div className="space-y-3 rounded-2xl border border-border bg-surface p-5">
+              <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
                 <p className="text-sm text-ink-secondary">
                   Sign in with Google to reply — your phone is only visible to
                   the job poster and moderators.
@@ -722,12 +722,12 @@ export default function JobDetailPage() {
                 <AuthPanel compact />
               </div>
             ) : isAuthor ? (
-              <p className="rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-ink-secondary">
+              <p className="rounded-xl border border-border bg-surface px-4 py-3 text-sm text-ink-secondary">
                 This is your post. Review worker replies below and contact your
                 chosen worker directly.
               </p>
             ) : myReplyOnPage ? (
-              <p className="rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-ink-secondary">
+              <p className="rounded-xl border border-accent/35 bg-accent/10 px-4 py-3 text-sm text-ink-secondary">
                 You have already replied to this job. Use{" "}
                 <strong className="text-ink">Edit</strong> or{" "}
                 <strong className="text-ink">Delete</strong> on your reply
@@ -764,13 +764,13 @@ export default function JobDetailPage() {
         {repliesError && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-4"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-4"
           >
             <p className="text-sm font-medium text-rose">{repliesError}</p>
             <button
               type="button"
               onClick={() => setRefreshTick((t) => t + 1)}
-              className="inline-flex min-h-10 items-center justify-center rounded-full bg-pill-bg px-4 py-1.5 text-xs font-semibold text-pill-ink"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-accent px-4 py-1.5 text-xs font-semibold text-pill-ink"
             >
               Retry
             </button>
@@ -778,7 +778,7 @@ export default function JobDetailPage() {
         )}
 
         {repliesData && repliesData.items.length === 0 && !repliesError && (
-          <div className="rounded-2xl border border-border bg-surface p-6 text-center text-sm text-ink-secondary">
+          <div className="rounded-xl border border-border bg-surface p-6 text-center text-sm text-ink-secondary">
             {job.status === "open"
               ? "No worker replies yet. Be the first to reply if this work fits your schedule."
               : "No replies were submitted for this job post."}

@@ -37,8 +37,8 @@ export default function AuthPanel({ compact = false }: AuthPanelProps) {
     <section
       className={
         compact
-          ? "rounded-xl"
-          : "rounded-2xl border border-border bg-surface p-5 sm:p-6"
+          ? "rounded-lg"
+          : "rounded-xl border border-border bg-surface p-5 sm:p-6"
       }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -53,7 +53,7 @@ export default function AuthPanel({ compact = false }: AuthPanelProps) {
 
         {status === "authenticated" && user && (
           <span
-            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${ROLE_BADGE_STYLES[user.role]}`}
+            className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${ROLE_BADGE_STYLES[user.role]}`}
           >
             {user.role.toUpperCase()}
           </span>
@@ -63,13 +63,13 @@ export default function AuthPanel({ compact = false }: AuthPanelProps) {
       {error && (
         <div
           role="alert"
-          className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-ink"
+          className="mt-4 flex items-start justify-between gap-3 rounded-lg border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-ink"
         >
           <p className="font-medium text-rose">{error}</p>
           <button
             type="button"
             onClick={clearError}
-            className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Dismiss
           </button>
@@ -78,13 +78,13 @@ export default function AuthPanel({ compact = false }: AuthPanelProps) {
 
       <div className="mt-4">
         {status === "loading" && (
-          <p className="rounded-xl bg-surface-elevated p-4 text-sm text-ink-secondary">
+          <p className="rounded-lg border border-border bg-surface-elevated p-4 text-sm text-ink-secondary">
             Checking your sign-in session…
           </p>
         )}
 
         {status === "authenticated" && user && (
-          <div className="flex flex-col gap-4 rounded-xl bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 rounded-lg border border-border bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-3">
               {user.avatar_url && !avatarFailed ? (
                 <img
@@ -117,7 +117,7 @@ export default function AuthPanel({ compact = false }: AuthPanelProps) {
               type="button"
               onClick={() => void logout()}
               disabled={isSubmitting}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-5 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Signing out…" : "Sign out"}
             </button>
@@ -125,7 +125,7 @@ export default function AuthPanel({ compact = false }: AuthPanelProps) {
         )}
 
         {(status === "unauthenticated" || status === "idle") && (
-          <div className="rounded-xl bg-surface-elevated p-4">
+          <div className="rounded-lg border border-border bg-surface-elevated p-4">
             {googleClientId ? (
               <div className="flex flex-col items-start gap-3">
                 <p className="text-sm text-ink-secondary">

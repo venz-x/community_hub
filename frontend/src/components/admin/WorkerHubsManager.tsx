@@ -227,7 +227,7 @@ export default function WorkerHubsManager() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           + Add Worker Hub
         </button>
@@ -236,13 +236,13 @@ export default function WorkerHubsManager() {
       {metaStatus === "error" && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
         >
           <span>{metaError ?? "Unable to load Dhaka areas and categories."}</span>
           <button
             type="button"
             onClick={() => void loadMetadata(true)}
-            className="inline-flex min-h-11 items-center rounded-full border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Retry
           </button>
@@ -252,7 +252,7 @@ export default function WorkerHubsManager() {
       {notice && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald/35 bg-emerald/15 px-4 py-3 text-sm font-medium text-emerald"
         >
           <span>{notice}</span>
           <button
@@ -279,7 +279,7 @@ export default function WorkerHubsManager() {
         />
       )}
 
-      <div className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+      <div className="space-y-3 rounded-xl border border-border bg-surface p-4">
         <div className="flex flex-wrap items-center gap-2">
           {STATUS_OPTIONS.map((opt) => {
             const active = statusFilter === opt.value;
@@ -292,10 +292,10 @@ export default function WorkerHubsManager() {
                   setStatusFilter(opt.value);
                   setPage(1);
                 }}
-                className={`inline-flex min-h-11 items-center rounded-full px-4 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`inline-flex min-h-11 items-center rounded-lg border px-4 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   active
-                    ? "bg-pill-bg text-pill-ink"
-                    : "border border-border-strong bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
+                    ? "border-accent bg-accent text-pill-ink"
+                    : "border-border bg-surface-elevated text-ink-secondary hover:border-border-strong hover:bg-surface-hover hover:text-ink"
                 }`}
               >
                 {opt.label}
@@ -311,7 +311,7 @@ export default function WorkerHubsManager() {
             onChange={(event) => setSearchInput(event.target.value)}
             placeholder="Search hubs, landmarks, or coordinator…"
             aria-label="Search Worker Hubs"
-            className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="min-h-11 w-full rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
 
           <AreaPicker
@@ -329,13 +329,13 @@ export default function WorkerHubsManager() {
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 px-4 py-3 text-sm text-rose"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
-            className="inline-flex min-h-11 items-center rounded-full border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center rounded-lg border border-rose/50 bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Retry
           </button>
@@ -347,7 +347,7 @@ export default function WorkerHubsManager() {
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
-              className="h-36 animate-pulse rounded-2xl border border-border bg-surface"
+              className="h-36 animate-pulse rounded-xl border border-border bg-surface"
             />
           ))}
         </div>
@@ -359,7 +359,7 @@ export default function WorkerHubsManager() {
               return (
                 <article
                   key={hub.id}
-                  className="rounded-2xl border border-border bg-surface p-4 sm:p-5"
+                  className="rounded-xl border border-border bg-surface p-4 sm:p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-1.5">
@@ -371,7 +371,7 @@ export default function WorkerHubsManager() {
                           {hub.name}
                         </Link>
                         <span
-                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                          className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${
                             hub.status === "active"
                               ? "border-emerald/35 bg-emerald/15 text-emerald"
                               : "border-border-strong bg-surface-elevated text-ink-secondary"
@@ -407,7 +407,7 @@ export default function WorkerHubsManager() {
                           {hub.skills.map((skill) => (
                             <span
                               key={skill}
-                              className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 text-xs font-medium text-ink-secondary"
+                              className="inline-flex items-center rounded-md border border-border bg-surface-elevated px-2.5 py-0.5 text-xs font-medium text-ink-secondary"
                             >
                               {skill}
                             </span>
@@ -425,7 +425,7 @@ export default function WorkerHubsManager() {
                       <button
                         type="button"
                         onClick={() => handleOpenEdit(hub)}
-                        className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         Edit
                       </button>
@@ -433,7 +433,7 @@ export default function WorkerHubsManager() {
                         type="button"
                         disabled={isVerifying}
                         onClick={() => void handleVerifyToday(hub)}
-                        className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald/40 bg-emerald/10 px-4 py-2 text-xs font-semibold text-emerald transition hover:bg-emerald/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+                        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald/40 bg-emerald/10 px-4 py-2 text-xs font-semibold text-emerald transition hover:bg-emerald/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
                       >
                         {isVerifying ? "Verifying…" : "Mark Verified Today"}
                       </button>
@@ -443,7 +443,7 @@ export default function WorkerHubsManager() {
                           setToggleError(null);
                           setPendingToggleHub(hub);
                         }}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-full border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                        className={`inline-flex min-h-11 items-center justify-center rounded-lg border px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                           hub.status === "active"
                             ? "border-rose/40 bg-rose/10 text-rose hover:bg-rose/20"
                             : "border-accent/40 bg-accent/15 text-accent hover:bg-accent/25"
@@ -466,7 +466,7 @@ export default function WorkerHubsManager() {
           />
         </>
       ) : (
-        <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+        <div className="rounded-xl border border-border bg-surface p-8 text-center">
           <p className="text-base font-semibold text-ink">
             No Worker Hubs match these filters
           </p>

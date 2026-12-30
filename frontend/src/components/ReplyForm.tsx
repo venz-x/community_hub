@@ -132,12 +132,12 @@ export default function ReplyForm({
     <form
       noValidate
       onSubmit={(e) => void handleSubmit(e)}
-      className="space-y-4 rounded-2xl border border-border bg-surface p-4 sm:p-5"
+      className="space-y-4 rounded-xl border border-border bg-surface p-4 sm:p-5"
     >
       {serverError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose/40 bg-rose/15 px-3.5 py-2.5 text-sm font-medium text-rose"
+          className="rounded-lg border border-rose/40 bg-rose/15 px-3.5 py-2.5 text-sm font-medium text-rose"
         >
           {serverError}
         </div>
@@ -167,7 +167,7 @@ export default function ReplyForm({
                 ? errorId("display_name")
                 : `${fieldId("display_name")}-hint`
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.display_name ? "border-rose" : "border-border"
             }`}
           />
@@ -209,7 +209,7 @@ export default function ReplyForm({
             aria-describedby={
               errors.phone ? errorId("phone") : `${fieldId("phone")}-hint`
             }
-            className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               errors.phone ? "border-rose" : "border-border"
             }`}
           />
@@ -232,10 +232,10 @@ export default function ReplyForm({
       </div>
 
       {/* Pay Response */}
-      <div className="space-y-3 rounded-xl border border-border bg-canvas/50 p-3.5">
+      <div className="space-y-3 rounded-lg border border-border bg-canvas/55 p-3.5">
         {!job.is_negotiable ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="inline-flex items-center rounded-full border border-emerald/30 bg-emerald/15 px-3 py-1 text-xs font-semibold text-emerald">
+            <span className="inline-flex items-center rounded-md border border-emerald/35 bg-emerald/15 px-3 py-1 text-xs font-semibold text-emerald">
               Listed pay is fixed: {job.pay_display}
             </span>
           </div>
@@ -246,7 +246,7 @@ export default function ReplyForm({
             </legend>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <label
-                className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
+                className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
                   agreesToPay
                     ? "border-accent bg-accent/15 text-ink"
                     : "border-border bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
@@ -267,7 +267,7 @@ export default function ReplyForm({
               </label>
 
               <label
-                className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
+                className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
                   !agreesToPay
                     ? "border-amber bg-amber/15 text-ink"
                     : "border-border bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink"
@@ -315,7 +315,7 @@ export default function ReplyForm({
                       ? errorId("counter_amount")
                       : undefined
                   }
-                  className={`mt-1.5 min-h-11 w-full rounded-xl border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`mt-1.5 min-h-11 w-full rounded-lg border bg-surface-elevated px-3.5 py-2 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     errors.counter_amount ? "border-rose" : "border-border"
                   }`}
                 />
@@ -358,7 +358,7 @@ export default function ReplyForm({
           placeholder="Availability, experience, or tools you bring…"
           aria-invalid={Boolean(errors.note) || undefined}
           aria-describedby={errors.note ? errorId("note") : undefined}
-          className={`mt-1.5 w-full rounded-xl border bg-surface-elevated p-3 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          className={`mt-1.5 w-full rounded-lg border bg-surface-elevated p-3 text-sm text-ink placeholder:text-ink-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
             errors.note ? "border-rose" : "border-border"
           }`}
         />
@@ -379,7 +379,7 @@ export default function ReplyForm({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             Cancel
           </button>
@@ -387,7 +387,7 @@ export default function ReplyForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting
             ? mode === "create"

@@ -72,16 +72,16 @@ export default function PostJobPage() {
       {(authStatus === "idle" || authStatus === "loading") && (
         <div
           aria-busy="true"
-          className="animate-pulse space-y-4 rounded-2xl border border-border bg-surface p-6"
+          className="animate-pulse space-y-4 rounded-xl border border-border bg-surface p-6"
         >
           <div className="h-5 w-1/3 rounded-lg bg-surface-elevated" />
-          <div className="h-11 w-full rounded-xl bg-surface-elevated" />
-          <div className="h-24 w-full rounded-xl bg-surface-elevated" />
+          <div className="h-11 w-full rounded-lg bg-surface-elevated" />
+          <div className="h-24 w-full rounded-lg bg-surface-elevated" />
         </div>
       )}
 
       {authStatus === "unauthenticated" && (
-        <section className="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+        <section className="space-y-4 rounded-xl border border-border bg-surface p-5 sm:p-6">
           <div>
             <h2 className="text-base font-semibold text-ink">
               Sign in to post a job
@@ -101,18 +101,18 @@ export default function PostJobPage() {
             areas.length === 0 && (
               <div
                 aria-busy="true"
-                className="animate-pulse space-y-4 rounded-2xl border border-border bg-surface p-6"
+                className="animate-pulse space-y-4 rounded-xl border border-border bg-surface p-6"
               >
                 <div className="h-5 w-1/2 rounded-lg bg-surface-elevated" />
-                <div className="h-11 w-full rounded-xl bg-surface-elevated" />
-                <div className="h-11 w-full rounded-xl bg-surface-elevated" />
+                <div className="h-11 w-full rounded-lg bg-surface-elevated" />
+                <div className="h-11 w-full rounded-lg bg-surface-elevated" />
               </div>
             )}
 
           {metaStatus === "error" && (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose/40 bg-rose/15 p-5"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose/40 bg-rose/15 p-5"
             >
               <p className="text-sm font-medium text-rose">
                 {metaError || "Unable to load Dhaka areas and categories."}
@@ -120,7 +120,7 @@ export default function PostJobPage() {
               <button
                 type="button"
                 onClick={() => void loadMetadata(true)}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-pill-ink transition hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Retry
               </button>
