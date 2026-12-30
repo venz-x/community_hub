@@ -1,6 +1,12 @@
 import type {
   ActionStatusResponse,
+  AdminReportListResponse,
+  AdminReportOut,
+  AdminUserListResponse,
+  AdminUserOut,
+  AreaCreate,
   AreaOut,
+  AreaUpdate,
   CategoriesOut,
   JobPostCreate,
   JobPostListResponse,
@@ -11,13 +17,18 @@ import type {
   JobReplyListResponse,
   JobReplyOut,
   JobReplyUpdate,
+  MyReplyListResponse,
   PayUnit,
   ReportCreate,
   ReportOut,
+  ReportResolveUpdate,
+  ReportTargetType,
+  WorkerHubCreate,
   WorkerHubListResponse,
   WorkerHubOut,
+  WorkerHubUpdate,
 } from "../types/api";
-import type { AuthUser } from "../types/auth";
+import type { AuthUser, UserRole } from "../types/auth";
 
 export interface HealthResponse {
   status: "ok" | "error";
@@ -168,9 +179,15 @@ export function getCategories(signal?: AbortSignal): Promise<CategoriesOut> {
 
 export function getAreas(params?: {
   q?: string;
+  city?: string;
+  include_inactive?: boolean;
   signal?: AbortSignal;
 }): Promise<AreaOut[]> {
-  const qs = buildQueryString({ q: params?.q });
+  const qs = buildQueryString({
+    q: params?.q,
+    city: params?.city,
+    include_inactive: params?.include_inactive ? true : undefined,
+  });
   return apiFetch<AreaOut[]>(`/areas${qs}`, {
     method: "GET",
     signal: params?.signal,
@@ -327,6 +344,151 @@ export function deleteReply(replyId: string): Promise<ActionStatusResponse> {
     `/replies/${encodeURIComponent(replyId)}`,
     {
       method: "DELETE",
+    }
+  );
+}
+
+export function getMyPosts(params?: {
+  status?: "all" | "open" | "filled" | "expired" | "removed";
+  page?: number;
+  page_size?: number;
+  signal?: AbortSignal;
+}): Promise<JobPostListResponse> {
+  const qs = buildQueryString({
+    status: params?.status,
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<JobPostListResponse>(`/me/posts${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function getMyReplies(params?: {
+  page?: number;
+  page_size?: number;
+  signal?: AbortSignal;
+}): Promise<MyReplyListResponse> {
+  const qs = buildQueryString({
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<MyReplyListResponse>(`/me/replies${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function createArea(payload: AreaCreate): Promise<AreaOut> {
+  return apiFetch<AreaOut>("/areas", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateArea(
+  areaId: number,
+  payload: AreaUpdate
+): Promise<AreaOut> {
+  return apiFetch<AreaOut>(`/areas/${areaId}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createHub(payload: WorkerHubCreate): Promise<WorkerHubOut> {
+  return apiFetch<WorkerHubOut>("/hubs", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateHub(
+  hubId: string,
+  payload: WorkerHubUpdate
+): Promise<WorkerHubOut> {
+  return apiFetch<WorkerHubOut>(`/hubs/${encodeURIComponent(hubId)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function getAdminReports(params?: {
+  status?: "open" | "resolved" | "dismissed" | "all";
+  target_type?: ReportTargetType;
+  page?: number;
+  page_size?: number;
+  signal?: AbortSignal;
+}): Promise<AdminReportListResponse> {
+  const qs = buildQueryString({
+    status: params?.status,
+    target_type: params?.target_type,
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<AdminReportListResponse>(`/admin/reports${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function resolveAdminReport(
+  reportId: string,
+  payload: ReportResolveUpdate
+): Promise<AdminReportOut> {
+  return apiFetch<AdminReportOut>(
+    `/admin/reports/${encodeURIComponent(reportId)}`,
+    {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+export function getAdminUsers(params?: {
+  q?: string;
+  role?: UserRole;
+  is_banned?: boolean;
+  page?: number;
+  page_size?: number;
+  signal?: AbortSignal;
+}): Promise<AdminUserListResponse> {
+  const qs = buildQueryString({
+    q: params?.q,
+    role: params?.role,
+    is_banned: params?.is_banned,
+    page: params?.page,
+    page_size: params?.page_size,
+  });
+  return apiFetch<AdminUserListResponse>(`/admin/users${qs}`, {
+    method: "GET",
+    signal: params?.signal,
+  });
+}
+
+export function updateAdminUserRole(
+  userId: string,
+  role: UserRole
+): Promise<AdminUserOut> {
+  return apiFetch<AdminUserOut>(
+    `/admin/users/${encodeURIComponent(userId)}/role`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ role }),
+    }
+  );
+}
+
+export function updateAdminUserBan(
+  userId: string,
+  is_banned: boolean
+): Promise<AdminUserOut> {
+  return apiFetch<AdminUserOut>(
+    `/admin/users/${encodeURIComponent(userId)}/ban`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ is_banned }),
     }
   );
 }

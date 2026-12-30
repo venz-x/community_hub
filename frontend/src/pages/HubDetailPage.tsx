@@ -141,10 +141,10 @@ export default function HubDetailPage() {
 
         {isStaff && (
           <Link
-            to="/admin"
+            to="/admin?tab=hubs"
             className="inline-flex min-h-10 items-center rounded-full border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Edit in Admin Panel (Patch 7)
+            Edit in Admin Panel
           </Link>
         )}
       </div>

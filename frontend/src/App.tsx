@@ -2,35 +2,13 @@ import { useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 
 import Layout from "./components/Layout";
+import AdminPage from "./pages/AdminPage";
 import HomePage from "./pages/HomePage";
 import HubDetailPage from "./pages/HubDetailPage";
 import JobDetailPage from "./pages/JobDetailPage";
+import MyActivityPage from "./pages/MyActivityPage";
 import PostJobPage from "./pages/PostJobPage";
 import { useAuthStore } from "./stores/authStore";
-
-function ComingSoonPage({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <section className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-      <p className="inline-flex items-center rounded-full border border-accent/30 bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-        Upcoming Patch
-      </p>
-      <h1 className="mt-3 text-2xl font-bold text-ink">{title}</h1>
-      <p className="mt-2 text-sm leading-6 text-ink-secondary">{description}</p>
-      <Link
-        to="/"
-        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-pill-bg px-5 py-2 text-sm font-semibold text-pill-ink transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        ← Back to Explore
-      </Link>
-    </section>
-  );
-}
 
 function NotFoundPage() {
   return (
@@ -63,24 +41,8 @@ export function AppRoutes() {
         <Route path="/hubs/:hubId" element={<HubDetailPage />} />
         <Route path="/jobs/new" element={<PostJobPage />} />
         <Route path="/jobs/:jobId" element={<JobDetailPage />} />
-        <Route
-          path="/my-activity"
-          element={
-            <ComingSoonPage
-              title="My Activity — coming in Patch 7"
-              description="Manage your posted jobs and track your replies here in Patch 7."
-            />
-          }
-        />
-        <Route
-          path="/admin"
-          element={
-            <ComingSoonPage
-              title="Admin & Mod Panel — coming in Patch 7"
-              description="Worker Hub management, reports moderation queue, areas, and user roles will live here in Patch 7."
-            />
-          }
-        />
+        <Route path="/my-activity" element={<MyActivityPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Layout>
