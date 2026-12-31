@@ -106,4 +106,96 @@ describe("authStore", () => {
     expect(state.error).toBeNull();
     expect(state.isSubmitting).toBe(false);
   });
+
+  it("registerWithEmail sets authenticated user without toggling loading status", async () => {
+    const emailUser: AuthUser = {
+      ...mockUser,
+      email: "new.user@example.com",
+      avatar_url: null,
+    };
+    const spy = vi
+      .spyOn(api, "registerWithEmail")
+      .mockImplementationOnce(async () => {
+        expect(useAuthStore.getState().isSubmitting).toBe(true);
+        expect(useAuthStore.getState().status).toBe("unauthenticated");
+        return emailUser;
+      });
+    useAuthStore.setState({ status: "unauthenticated" });
+
+    await useAuthStore.getState().registerWithEmail({
+      name: "Rahim Uddin",
+      email: "new.user@example.com",
+      password: "Password123",
+    });
+
+    expect(spy).toHaveBeenCalledWith({
+      name: "Rahim Uddin",
+      email: "new.user@example.com",
+      password: "Password123",
+    });
+    const state = useAuthStore.getState();
+    expect(state.status).toBe("authenticated");
+    expect(state.user).toEqual(emailUser);
+    expect(state.error).toBeNull();
+    expect(state.isSubmitting).toBe(false);
+  });
+
+  it("loginWithEmail sets authenticated user on 200 and logout clears it", async () => {
+    vi.spyOn(api, "loginWithEmail").mockResolvedValueOnce(mockUser);
+    vi.spyOn(api, "logout").mockResolvedValueOnce({ ok: true });
+    useAuthStore.setState({ status: "unauthenticated" });
+
+    await useAuthStore.getState().loginWithEmail({
+      email: "rahim@gmail.com",
+      password: "Password123",
+    });
+
+    expect(useAuthStore.getState().status).toBe("authenticated");
+    expect(useAuthStore.getState().user).toEqual(mockUser);
+
+    await useAuthStore.getState().logout();
+    expect(useAuthStore.getState().status).toBe("unauthenticated");
+    expect(useAuthStore.getState().user).toBeNull();
+  });
+
+  it("loginWithEmail and registerWithEmail store ApiError without losing prior state", async () => {
+    useAuthStore.setState({
+      user: null,
+      status: "unauthenticated",
+      error: null,
+      isSubmitting: false,
+    });
+    vi.spyOn(api, "loginWithEmail").mockRejectedValueOnce(
+      new ApiError(401, "Invalid email or password.")
+    );
+
+    await useAuthStore.getState().loginWithEmail({
+      email: "rahim@gmail.com",
+      password: "wrong",
+    });
+
+    expect(useAuthStore.getState().status).toBe("unauthenticated");
+    expect(useAuthStore.getState().user).toBeNull();
+    expect(useAuthStore.getState().error).toBe("Invalid email or password.");
+    expect(useAuthStore.getState().isSubmitting).toBe(false);
+
+    vi.spyOn(api, "registerWithEmail").mockRejectedValueOnce(
+      new ApiError(
+        409,
+        "An account with this email already exists. Please sign in instead."
+      )
+    );
+
+    await useAuthStore.getState().registerWithEmail({
+      name: "Rahim",
+      email: "rahim@gmail.com",
+      password: "Password123",
+    });
+
+    expect(useAuthStore.getState().status).toBe("unauthenticated");
+    expect(useAuthStore.getState().error).toBe(
+      "An account with this email already exists. Please sign in instead."
+    );
+    expect(useAuthStore.getState().isSubmitting).toBe(false);
+  });
 });

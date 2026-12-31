@@ -15,7 +15,9 @@ from app.core.security import (
     InvalidTokenError,
     create_access_token,
     decode_access_token,
+    hash_password,
     verify_google_id_token,
+    verify_password,
 )
 
 
@@ -192,3 +194,39 @@ async def test_verify_google_id_token_maps_transport_error_to_upstream_error(
 
     with pytest.raises(GoogleAuthUpstreamError):
         await verify_google_id_token("fake-google-token")
+
+
+def test_hash_and_verify_password_round_trip_with_distinct_salts() -> None:
+    plain = "  Dhaka!Work#2026  "
+    hash_one = hash_password(plain)
+    hash_two = hash_password(plain)
+
+    assert hash_one.startswith("scrypt$16384$8$1$")
+    assert hash_two.startswith("scrypt$16384$8$1$")
+    assert hash_one != hash_two
+    assert verify_password(plain, hash_one) is True
+    assert verify_password(plain, hash_two) is True
+    assert verify_password(plain.strip(), hash_one) is False
+    assert verify_password("wrong-password", hash_one) is False
+
+
+@pytest.mark.parametrize(
+    "malformed_hash",
+    [
+        "",
+        "not-a-hash",
+        "pbkdf2$16384$8$1$AAAA$BBBB",
+        "scrypt$notanint$8$1$AAAA$BBBB",
+        "scrypt$16384$8$1$not-valid-base64!!!$AAAA",
+        "scrypt$16384$8$1$c2hvcnQ=$c2hvcnQ=",
+        "scrypt$999$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "scrypt$1048576$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "scrypt$16384$99$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "scrypt$16384$8$99$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "scrypt$16384$8$1$AAAAAAAAAAAAAAAAAAAAAA==$",
+    ],
+)
+def test_verify_password_rejects_malformed_hashes_safely(
+    malformed_hash: str,
+) -> None:
+    assert verify_password("any-password", malformed_hash) is False

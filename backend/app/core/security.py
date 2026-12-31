@@ -1,4 +1,9 @@
+import base64
+import binascii
 from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
+import secrets
 from typing import Any
 from uuid import UUID
 
@@ -11,6 +16,17 @@ from starlette.concurrency import run_in_threadpool
 from app.core.config import settings
 
 VALID_GOOGLE_ISSUERS = ("accounts.google.com", "https://accounts.google.com")
+
+_SCRYPT_N = 2**14
+_SCRYPT_R = 8
+_SCRYPT_P = 1
+_SCRYPT_DKLEN = 32
+_SCRYPT_SALT_BYTES = 16
+_SCRYPT_MAXMEM = 64 * 1024 * 1024
+_SCRYPT_MIN_N = 2**10
+_SCRYPT_MAX_N = 2**18
+_SCRYPT_MAX_R = 16
+_SCRYPT_MAX_P = 4
 
 
 class InvalidTokenError(Exception):
@@ -100,3 +116,76 @@ def verify_google_id_token_sync(credential: str) -> dict[str, Any]:
 
 async def verify_google_id_token(credential: str) -> dict[str, Any]:
     return await run_in_threadpool(verify_google_id_token_sync, credential)
+
+
+def hash_password(plain: str) -> str:
+    salt = secrets.token_bytes(_SCRYPT_SALT_BYTES)
+    digest = hashlib.scrypt(
+        plain.encode("utf-8"),
+        salt=salt,
+        n=_SCRYPT_N,
+        r=_SCRYPT_R,
+        p=_SCRYPT_P,
+        dklen=_SCRYPT_DKLEN,
+        maxmem=_SCRYPT_MAXMEM,
+    )
+    salt_b64 = base64.b64encode(salt).decode("ascii")
+    digest_b64 = base64.b64encode(digest).decode("ascii")
+    return f"scrypt${_SCRYPT_N}${_SCRYPT_R}${_SCRYPT_P}${salt_b64}${digest_b64}"
+
+
+def verify_password(plain: str, stored_hash: str) -> bool:
+    if not isinstance(plain, str) or not isinstance(stored_hash, str) or not stored_hash:
+        return False
+
+    parts = stored_hash.split("$")
+    if len(parts) != 6:
+        return False
+
+    algo, n_str, r_str, p_str, salt_b64, digest_b64 = parts
+    if algo != "scrypt":
+        return False
+
+    try:
+        n = int(n_str)
+        r = int(r_str)
+        p = int(p_str)
+    except ValueError:
+        return False
+
+    if (
+        n < _SCRYPT_MIN_N
+        or n > _SCRYPT_MAX_N
+        or (n & (n - 1)) != 0
+        or not (1 <= r <= _SCRYPT_MAX_R)
+        or not (1 <= p <= _SCRYPT_MAX_P)
+        or 128 * n * r * p > _SCRYPT_MAXMEM
+    ):
+        return False
+
+    try:
+        salt = base64.b64decode(salt_b64.encode("ascii"), validate=True)
+        expected_digest = base64.b64decode(digest_b64.encode("ascii"), validate=True)
+    except (binascii.Error, ValueError, UnicodeEncodeError):
+        return False
+
+    if len(salt) < _SCRYPT_SALT_BYTES or not (16 <= len(expected_digest) <= 64):
+        return False
+
+    try:
+        derived = hashlib.scrypt(
+            plain.encode("utf-8"),
+            salt=salt,
+            n=n,
+            r=r,
+            p=p,
+            dklen=len(expected_digest),
+            maxmem=_SCRYPT_MAXMEM,
+        )
+    except (ValueError, OverflowError):
+        return False
+
+    return hmac.compare_digest(derived, expected_digest)
+
+
+_DUMMY_PASSWORD_HASH: str = hash_password("kajkhoj-dummy-timing-guard-password")

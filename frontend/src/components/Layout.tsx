@@ -220,7 +220,7 @@ export default function Layout({ children }: LayoutProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="account-dialog-title"
-            className="w-full max-w-md rounded-xl border border-border-strong bg-surface p-5 shadow-2xl"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-border-strong bg-surface p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2

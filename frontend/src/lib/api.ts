@@ -28,7 +28,12 @@ import type {
   WorkerHubOut,
   WorkerHubUpdate,
 } from "../types/api";
-import type { AuthUser, UserRole } from "../types/auth";
+import type {
+  AuthUser,
+  LoginPayload,
+  RegisterPayload,
+  UserRole,
+} from "../types/auth";
 
 export interface HealthResponse {
   status: "ok" | "error";
@@ -166,6 +171,20 @@ export function loginWithGoogle(credential: string): Promise<AuthUser> {
   return apiFetch<AuthUser>("/auth/google", {
     method: "POST",
     body: JSON.stringify({ credential }),
+  });
+}
+
+export function registerWithEmail(payload: RegisterPayload): Promise<AuthUser> {
+  return apiFetch<AuthUser>("/auth/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function loginWithEmail(payload: LoginPayload): Promise<AuthUser> {
+  return apiFetch<AuthUser>("/auth/login", {
+    method: "POST",
+    body: JSON.stringify(payload),
   });
 }
 

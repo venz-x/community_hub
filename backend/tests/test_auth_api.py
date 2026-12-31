@@ -7,7 +7,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.constants import SESSION_COOKIE_NAME, UserRole
+from app.core.security import hash_password
+from app.models.area import Area
+from app.models.job_post import JobPost
 from app.models.user import User
+from tests.conftest import clear_auth_cookie, make_user, set_auth_cookie
 
 
 def _mock_google_claims(
@@ -341,3 +345,391 @@ async def test_duplicate_google_sub_raises_integrity_error_in_postgres(
         async with db_session.begin_nested():
             db_session.add(user_two)
             await db_session.flush()
+
+
+async def test_db_constraints_enforce_auth_method_and_case_insensitive_email(
+    db_session: AsyncSession,
+) -> None:
+    no_auth_user = User(
+        google_sub=None,
+        password_hash=None,
+        email="no-auth@example.com",
+        name="No Auth",
+    )
+    with pytest.raises(IntegrityError):
+        async with db_session.begin_nested():
+            db_session.add(no_auth_user)
+            await db_session.flush()
+
+    first = User(
+        google_sub=None,
+        password_hash=hash_password("SecurePass123"),
+        email="mixedcase@example.com",
+        name="First User",
+    )
+    db_session.add(first)
+    await db_session.flush()
+
+    duplicate_case = User(
+        google_sub=None,
+        password_hash=hash_password("SecurePass456"),
+        email="MixedCase@Example.COM",
+        name="Second User",
+    )
+    with pytest.raises(IntegrityError):
+        async with db_session.begin_nested():
+            db_session.add(duplicate_case)
+            await db_session.flush()
+
+
+async def test_register_creates_password_user_sets_cookie_and_ignores_admin_emails(
+    client: AsyncClient,
+    db_session: AsyncSession,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(settings, "ENV", "development")
+    monkeypatch.setattr(settings, "ADMIN_EMAILS", "aspiring.admin@example.com")
+
+    resp = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "  Farhana Rahman  ",
+            "email": "  Aspiring.Admin@Example.COM ",
+            "password": "  DhakaPass123  ",
+        },
+    )
+    assert resp.status_code == 201
+    body = resp.json()
+
+    assert body["name"] == "Farhana Rahman"
+    assert body["email"] == "aspiring.admin@example.com"
+    assert body["role"] == "user"
+    assert body["avatar_url"] is None
+    assert "password_hash" not in body
+    assert "google_sub" not in body
+
+    set_cookie = resp.headers.get("set-cookie", "").lower()
+    assert f"{SESSION_COOKIE_NAME}=" in set_cookie
+    assert "httponly" in set_cookie
+    assert "samesite=lax" in set_cookie
+    assert "path=/" in set_cookie
+    assert "; secure" not in set_cookie
+
+    stored = await db_session.scalar(
+        select(User).where(User.email == "aspiring.admin@example.com")
+    )
+    assert stored is not None
+    assert stored.google_sub is None
+    assert stored.password_hash is not None
+    assert stored.password_hash.startswith("scrypt$16384$8$1$")
+    assert stored.role == UserRole.USER
+
+    me_resp = await client.get("/api/auth/me")
+    assert me_resp.status_code == 200
+    assert me_resp.json()["email"] == "aspiring.admin@example.com"
+    assert me_resp.json()["role"] == "user"
+    assert "password_hash" not in me_resp.json()
+    assert "google_sub" not in me_resp.json()
+
+
+async def test_register_validation_and_duplicate_conflicts(
+    client: AsyncClient,
+    db_session: AsyncSession,
+) -> None:
+    first = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "Kamal Hossain",
+            "email": "kamal@example.com",
+            "password": "Password123",
+        },
+    )
+    assert first.status_code == 201
+
+    # Case-insensitive duplicate email -> 409
+    dup_case = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "Kamal Clone",
+            "email": "KAMAL@EXAMPLE.COM",
+            "password": "Password456",
+        },
+    )
+    assert dup_case.status_code == 409
+    assert "already exists" in dup_case.json()["detail"].lower()
+
+    # Email already owned by Google account -> 409
+    google_user = User(
+        google_sub="sub-existing-google-owner",
+        email="google.owner@gmail.com",
+        name="Google Owner",
+        role=UserRole.USER,
+    )
+    db_session.add(google_user)
+    await db_session.commit()
+
+    dup_google = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "Imposter",
+            "email": "Google.Owner@Gmail.com",
+            "password": "Password789",
+        },
+    )
+    assert dup_google.status_code == 409
+
+    # Validation errors -> 422
+    bad_payloads = [
+        {"name": "Valid Name", "email": "shortpw@example.com", "password": "1234567"},
+        {"name": "Valid Name", "email": "blankpw@example.com", "password": "        "},
+        {"name": "Valid Name", "email": "not-an-email", "password": "Password123"},
+        {"name": "A", "email": "shortname@example.com", "password": "Password123"},
+        {
+            "name": "Valid Name",
+            "email": "extra@example.com",
+            "password": "Password123",
+            "role": "admin",
+        },
+    ]
+    for payload in bad_payloads:
+        resp = await client.post("/api/auth/register", json=payload)
+        assert resp.status_code == 422
+
+
+async def test_login_with_email_success_and_error_cases(
+    client: AsyncClient,
+    db_session: AsyncSession,
+) -> None:
+    reg = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "Mitu Akter",
+            "email": "mitu@example.com",
+            "password": "  MituSecret!99  ",
+        },
+    )
+    assert reg.status_code == 201
+    clear_auth_cookie(client)
+
+    # Case-insensitive email & preserved spaces in password -> 200
+    ok_resp = await client.post(
+        "/api/auth/login",
+        json={"email": "  MITU@Example.COM ", "password": "  MituSecret!99  "},
+    )
+    assert ok_resp.status_code == 200
+    assert ok_resp.json()["email"] == "mitu@example.com"
+    assert "password_hash" not in ok_resp.json()
+    assert "google_sub" not in ok_resp.json()
+    assert SESSION_COOKIE_NAME in ok_resp.headers.get("set-cookie", "")
+
+    me_resp = await client.get("/api/auth/me")
+    assert me_resp.status_code == 200
+    assert me_resp.json()["email"] == "mitu@example.com"
+
+    clear_auth_cookie(client)
+
+    # Wrong password -> 401
+    wrong_pw = await client.post(
+        "/api/auth/login",
+        json={"email": "mitu@example.com", "password": "MituSecret!99"},
+    )
+    assert wrong_pw.status_code == 401
+    assert wrong_pw.json()["detail"] == "Invalid email or password."
+    assert "set-cookie" not in wrong_pw.headers
+
+    # Unknown email -> exact same 401
+    unknown = await client.post(
+        "/api/auth/login",
+        json={"email": "nobody@example.com", "password": "SomePassword123"},
+    )
+    assert unknown.status_code == 401
+    assert unknown.json()["detail"] == "Invalid email or password."
+    assert "set-cookie" not in unknown.headers
+
+    # Google-only account trying password login -> exact same 401
+    google_only = User(
+        google_sub="sub-google-only-login-check",
+        email="google.only@gmail.com",
+        name="Google Only",
+        role=UserRole.USER,
+    )
+    db_session.add(google_only)
+    await db_session.commit()
+
+    google_pw = await client.post(
+        "/api/auth/login",
+        json={"email": "google.only@gmail.com", "password": "SomePassword123"},
+    )
+    assert google_pw.status_code == 401
+    assert google_pw.json()["detail"] == "Invalid email or password."
+    assert "set-cookie" not in google_pw.headers
+
+    # Banned password user with right password -> 403
+    stored_mitu = await db_session.scalar(
+        select(User).where(User.email == "mitu@example.com")
+    )
+    assert stored_mitu is not None
+    stored_mitu.is_banned = True
+    await db_session.commit()
+
+    banned_resp = await client.post(
+        "/api/auth/login",
+        json={"email": "mitu@example.com", "password": "  MituSecret!99  "},
+    )
+    assert banned_resp.status_code == 403
+    assert banned_resp.json()["detail"] == "Your account has been suspended."
+    assert "set-cookie" not in banned_resp.headers
+
+
+async def test_google_login_returns_409_when_email_owned_by_password_account(
+    client: AsyncClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reg = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "Shafiqul Islam",
+            "email": "shafiq@gmail.com",
+            "password": "Password123",
+        },
+    )
+    assert reg.status_code == 201
+    clear_auth_cookie(client)
+
+    _mock_google_claims(
+        monkeypatch,
+        sub="sub-new-google-conflict",
+        email="Shafiq@Gmail.com",
+        name="Shafiqul Islam",
+        email_verified=True,
+    )
+    conflict = await client.post("/api/auth/google", json={"credential": "tok-conflict"})
+    assert conflict.status_code == 409
+    assert "email and password" in conflict.json()["detail"].lower()
+    assert "set-cookie" not in conflict.headers
+
+    # Returning Google user changing email to one owned by a password account -> 409
+    _mock_google_claims(
+        monkeypatch,
+        sub="sub-returning-conflict",
+        email="original.google@gmail.com",
+        name="Original Google",
+        email_verified=True,
+    )
+    first_google = await client.post("/api/auth/google", json={"credential": "tok-orig"})
+    assert first_google.status_code == 200
+    clear_auth_cookie(client)
+
+    _mock_google_claims(
+        monkeypatch,
+        sub="sub-returning-conflict",
+        email="shafiq@gmail.com",
+        name="Original Google",
+        email_verified=True,
+    )
+    returning_conflict = await client.post(
+        "/api/auth/google", json={"credential": "tok-returning-conflict"}
+    )
+    assert returning_conflict.status_code == 409
+    assert "set-cookie" not in returning_conflict.headers
+
+
+async def test_email_password_user_full_feature_and_privacy_checks(
+    client: AsyncClient,
+    db_session: AsyncSession,
+) -> None:
+    area = await db_session.scalar(select(Area).where(Area.is_active.is_(True)).limit(1))
+    assert area is not None
+
+    # Register an email/password user
+    reg = await client.post(
+        "/api/auth/register",
+        json={
+            "name": "Nayeem Chowdhury",
+            "email": "nayeem@example.com",
+            "password": "StrongPassword2026",
+        },
+    )
+    assert reg.status_code == 201
+    nayeem_id = reg.json()["id"]
+
+    # Create a job post -> 201
+    job_resp = await client.post(
+        "/api/jobs",
+        json={
+            "title": "Need helper for Dhanmondi office setup",
+            "description": "Moving desks and arranging boxes for one afternoon.",
+            "category": "Moving / Loading",
+            "area_id": area.id,
+            "landmark": "Near Road 27",
+            "pay_amount": 850,
+            "pay_unit": "day",
+            "is_negotiable": True,
+            "workers_needed": 1,
+            "contact_phone": "01711223344",
+            "show_phone_publicly": False,
+        },
+    )
+    assert job_resp.status_code == 201
+    job_id = job_resp.json()["id"]
+
+    # Fetch /api/me/posts -> includes newly created job
+    my_posts = await client.get("/api/me/posts")
+    assert my_posts.status_code == 200
+    assert any(item["id"] == job_id for item in my_posts.json()["items"])
+
+    # Create another user's job so Nayeem can reply to it -> 201
+    other_author = await make_user(db_session, name="Other Poster")
+    other_job = JobPost(
+        title="Plumbing check in Mirpur",
+        description="Fix a leaking bathroom tap.",
+        category="Plumbing",
+        area_id=area.id,
+        landmark="Mirpur 10",
+        pay_amount=500,
+        pay_unit="fixed",
+        is_negotiable=False,
+        workers_needed=1,
+        contact_phone="+8801811223344",
+        show_phone_publicly=False,
+        author_id=other_author.id,
+    )
+    db_session.add(other_job)
+    await db_session.commit()
+    await db_session.refresh(other_job)
+
+    reply_resp = await client.post(
+        f"/api/jobs/{other_job.id}/replies",
+        json={
+            "display_name": "Nayeem C.",
+            "phone": "01755667788",
+            "note": "Available today afternoon.",
+            "agrees_to_pay": True,
+        },
+    )
+    assert reply_resp.status_code == 201
+
+    # Privacy checks: password_hash never appears in any endpoint or share HTML
+    stored_nayeem = await db_session.scalar(
+        select(User).where(User.email == "nayeem@example.com")
+    )
+    assert stored_nayeem is not None
+    raw_hash = stored_nayeem.password_hash
+    assert raw_hash is not None
+
+    me_resp = await client.get("/api/auth/me")
+    jobs_resp = await client.get("/api/jobs")
+    replies_resp = await client.get(f"/api/jobs/{other_job.id}/replies")
+    share_resp = await client.get(f"/s/jobs/{job_id}")
+
+    admin_user = await make_user(db_session, role=UserRole.ADMIN, name="Audit Admin")
+    set_auth_cookie(client, admin_user)
+    admin_users_resp = await client.get("/api/admin/users", params={"q": "nayeem@example.com"})
+    assert admin_users_resp.status_code == 200
+    assert any(u["id"] == nayeem_id for u in admin_users_resp.json()["items"])
+
+    for checked in (me_resp, jobs_resp, replies_resp, share_resp, admin_users_resp):
+        assert checked.status_code == 200
+        assert "password_hash" not in checked.text
+        assert raw_hash not in checked.text
+        assert "scrypt$" not in checked.text

@@ -3,10 +3,17 @@ import { create } from "zustand";
 import {
   ApiError,
   getMe,
+  loginWithEmail as apiLoginWithEmail,
   loginWithGoogle as apiLoginWithGoogle,
   logout as apiLogout,
+  registerWithEmail as apiRegisterWithEmail,
 } from "../lib/api";
-import type { AuthStatus, AuthUser } from "../types/auth";
+import type {
+  AuthStatus,
+  AuthUser,
+  LoginPayload,
+  RegisterPayload,
+} from "../types/auth";
 
 interface AuthState {
   user: AuthUser | null;
@@ -15,6 +22,8 @@ interface AuthState {
   isSubmitting: boolean;
   fetchMe: () => Promise<void>;
   loginWithGoogle: (credential: string) => Promise<void>;
+  registerWithEmail: (payload: RegisterPayload) => Promise<void>;
+  loginWithEmail: (payload: LoginPayload) => Promise<void>;
   logout: () => Promise<void>;
   clearError: () => void;
   setError: (message: string) => void;
@@ -62,6 +71,50 @@ export const useAuthStore = create<AuthState>()((set) => ({
       set({
         user: null,
         status: "unauthenticated",
+        error: message,
+        isSubmitting: false,
+      });
+    }
+  },
+
+  registerWithEmail: async (payload: RegisterPayload) => {
+    set({ isSubmitting: true, error: null });
+    try {
+      const user = await apiRegisterWithEmail(payload);
+      set({
+        user,
+        status: "authenticated",
+        error: null,
+        isSubmitting: false,
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Unable to create your account right now.";
+      set({
+        error: message,
+        isSubmitting: false,
+      });
+    }
+  },
+
+  loginWithEmail: async (payload: LoginPayload) => {
+    set({ isSubmitting: true, error: null });
+    try {
+      const user = await apiLoginWithEmail(payload);
+      set({
+        user,
+        status: "authenticated",
+        error: null,
+        isSubmitting: false,
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Unable to sign in right now.";
+      set({
         error: message,
         isSubmitting: false,
       });

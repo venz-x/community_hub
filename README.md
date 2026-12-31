@@ -6,7 +6,7 @@
 - **No maps or GPS tracking** — discovery is area-first using searchable Dhaka neighborhoods and optional text landmarks.
 - **No in-app payments, wallets, or escrow** — wages and work agreements happen directly offline between both sides.
 - **No real-time chat or messaging inbox** — communication uses direct Call / SMS / WhatsApp handoffs with strict privacy masking.
-- **No password-based signup** — authentication uses Google Sign-In only, backed by `HttpOnly` JWT session cookies.
+- **No email verification, SMTP mailer, or password reset flows** — email/password accounts activate immediately with `role="user"`, alongside optional Google Sign-In.
 
 ---
 
@@ -107,7 +107,7 @@ npm run build
 - `/admin` — Role-gated workspace: **Worker Hubs** & **Reports Queue** (`mod` + `admin`); **Users & Roles** & **Areas Manager** (`admin` only)
 
 ### Backend API & Share Preview Routes
-- **Health & Auth:** `GET /api/health`, `POST /api/auth/google`, `POST /api/auth/logout`, `GET /api/auth/me`
+- **Health & Auth:** `GET /api/health`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/google`, `POST /api/auth/logout`, `GET /api/auth/me`
 - **Public / Discovery:** `GET /api/categories`, `GET /api/areas`, `GET /api/hubs`, `GET /api/hubs/{id}`, `GET /api/jobs`, `GET /api/jobs/{id}`, `GET /api/jobs/{id}/replies`
 - **Authenticated User:** `POST/PATCH/DELETE /api/jobs`, `POST /api/jobs/{id}/fill`, `POST /api/jobs/{id}/replies`, `PATCH/DELETE /api/replies/{id}`, `GET /api/me/posts`, `GET /api/me/replies`, `POST /api/reports`
 - **Moderation & Admin:** `POST/PATCH /api/hubs` (`mod`/`admin`), `GET/PATCH /api/admin/reports` (`mod`/`admin`), `GET/PATCH /api/admin/users/*` (`admin`), `POST/PATCH /api/areas` (`admin`)
@@ -115,9 +115,13 @@ npm run build
 
 ---
 
-## Roles & Privacy Model
+## Authentication, Roles & Privacy Model
 
-- **Roles (`user`, `mod`, `admin`):** Re-fetched fresh from PostgreSQL on every protected request so role changes and account suspensions take effect immediately. Users are matched strictly by immutable `google_sub` (never by mutable email), and `google_sub` is never returned in API responses.
+- **Authentication methods:**
+  - **Email & Password** (`POST /api/auth/register`, `POST /api/auth/login`): Passwords are hashed with Python stdlib `hashlib.scrypt`. Signups require no email verification, activate immediately, and are always assigned `role="user"` (never auto-promoted from `ADMIN_EMAILS`).
+  - **Google OAuth** (`POST /api/auth/google`): Verified Google accounts are matched by immutable `google_sub` (never by mutable email) and may be auto-promoted to `admin` when listed in `ADMIN_EMAILS`.
+  - **Account separation (`409 Conflict`):** Emails are unique case-insensitively across all accounts (`uq_users_email_lower`). Registering an email already used by a Google account—or signing in with Google using an email already owned by an email/password account—returns `HTTP 409` instead of merging accounts.
+- **Roles (`user`, `mod`, `admin`):** Re-fetched fresh from PostgreSQL on every protected request so role changes and account suspensions take effect immediately. Neither `password_hash` nor `google_sub` is ever returned in API responses or share HTML. To promote a local email/password test account to `admin`, either use an existing admin in `/admin` or run `UPDATE users SET role = 'admin' WHERE lower(email) = 'you@example.com';` in PostgreSQL.
 - **Session security:** Signed JWT stored exclusively in an `HttpOnly`, `SameSite=Lax` cookie (`kajkhoj_session`; `Secure` in production). No tokens are stored in `localStorage` or `sessionStorage`.
 - **Phone privacy:**
   - Job poster phone numbers are hidden by default unless `show_phone_publicly` is enabled **and** the job is currently `open` (automatically masked once `filled`, `expired`, or `removed`, except for the author and staff).

@@ -1,7 +1,7 @@
 from datetime import datetime
 import uuid
 
-from sqlalchemy import Boolean, DateTime, String, Text, func, text
+from sqlalchemy import Boolean, CheckConstraint, DateTime, Index, String, Text, func, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -17,10 +17,10 @@ class User(Base):
         primary_key=True,
         default=uuid.uuid4,
     )
-    google_sub: Mapped[str] = mapped_column(
+    google_sub: Mapped[str | None] = mapped_column(
         String(255),
         unique=True,
-        nullable=False,
+        nullable=True,
         index=True,
     )
     email: Mapped[str] = mapped_column(
@@ -31,6 +31,7 @@ class User(Base):
     name: Mapped[str] = mapped_column(String(150), nullable=False)
     avatar_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     default_phone: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
     role: Mapped[UserRole] = mapped_column(
         str_enum(UserRole, name="user_role", length=16),
         default=UserRole.USER,
@@ -55,4 +56,12 @@ class User(Base):
         onupdate=utcnow,
         server_default=func.now(),
         nullable=False,
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "google_sub IS NOT NULL OR password_hash IS NOT NULL",
+            name="auth_method_present",
+        ),
+        Index("uq_users_email_lower", func.lower(email), unique=True),
     )
